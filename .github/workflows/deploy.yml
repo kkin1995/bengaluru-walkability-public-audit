@@ -6,9 +6,8 @@ name: Deploy
 #   production — runner label: walkability-prod;    deploys to /opt/nammadaari/
 #
 # Triggers:
-#   push to staging → deploy-staging + smoke-test-staging
-#   push to main    → deploy-production + smoke-test-production
-#   workflow_dispatch → requires "environment" input to select target
+#   workflow_dispatch only → requires "environment" input to select target.
+#   Pushes do not deploy; servers are redeployed by hand.
 #
 # Required GitHub Actions configuration:
 # Secrets (per environment — Settings > Environments > [staging|production] > Secrets):
@@ -33,10 +32,6 @@ name: Deploy
 # (Vercel Dashboard → Project → Settings → Build & Development Settings → Build Command)
 # DO NOT enter a static/hardcoded hash — the value must change per deployment (D-28).
 on:
-  push:
-    branches:
-      - main
-      - staging
   workflow_dispatch:
     inputs:
       environment:
