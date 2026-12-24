@@ -64,8 +64,9 @@ blocked: 0
 
 ## Gaps
 
-- truth: "Selecting 'In Progress' status chip shows only in-progress reports — Open-status reports must not appear"
-  status: failed
+- gap_id: G-07R-1
+  truth: "Selecting 'In Progress' status chip shows only in-progress reports — Open-status reports must not appear"
+  status: resolved
   reason: "User reported: When I click on In Progress AND Blocked, that first complaint disappears and another shows which is Open AND Blocked. Status chip shows 'In progress · 0' but an Open report still renders on the map."
   severity: major
   test: 1
@@ -73,12 +74,17 @@ blocked: 0
   artifacts: []
   missing: []
   debug_session: ""
+  resolved_by: "07-11-PLAN.md"
+  resolved_at: "2026-12-24"
 
-- truth: "Clicking a ward polygon on /map should produce no visible black focus/selection rectangle"
-  status: failed
+- gap_id: G-07R-2b
+  - truth: "Clicking a ward polygon on /map should produce no visible black focus/selection rectangle"
+  status: resolved
   reason: "User reported: when I click on a ward, this black rectangle appears. Can we remove that please?"
   severity: cosmetic
   test: "2b"
+  resolved_by: "07-12-PLAN.md"
+  resolved_at: "2026-12-24"
   root_cause: "Leaflet renders a default SVG path focus outline when a polygon is clicked. The fill:true + fillOpacity:0 fix (for hover hit area) made the polygon clickable/interactive, which now receives focus on click and shows the browser's default outline."
   artifacts:
     - path: "frontend/app/map/components/WardBoundaryLayer.tsx"
@@ -87,8 +93,9 @@ blocked: 0
     - "Add CSS outline:none to Leaflet SVG paths, or call e.target.closePopup()/e.target._path.blur() in the polygon click handler"
   debug_session: ""
 
-- truth: "Reports-per-week chart on /admin/analytics shows visible colored lines immediately on page load"
-  status: failed
+- gap_id: G-07R-5
+  truth: "Reports-per-week chart on /admin/analytics shows visible colored lines immediately on page load"
+  status: resolved
   reason: "Without clicking: chart area is blank, no lines visible (only grid/axes). With clicking: a single dot appears at the data point with tooltip, but the connecting line is still not drawn. The isAnimationActive={false} fix in plan 07-09 did not resolve this in Chrome simulated mobile."
   severity: major
   test: 5
@@ -100,3 +107,5 @@ blocked: 0
     - "Investigate why line SVG path is not rendered while dot is — check if stroke color, strokeWidth, or the path d attribute is missing on first paint"
     - "Consider switching to LineChart with explicit width/height instead of ResponsiveContainer for mobile"
   debug_session: ""
+  resolved_by: "07-13-PLAN.md"
+  resolved_at: "2026-12-24"

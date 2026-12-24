@@ -73,7 +73,7 @@ note: Map renders correctly with no horizontal scroll. Bottom edge of map slight
 ### 11. Choropleth Handles Null GeoJSON Gracefully (MOB-06)
 expected: Simulate a network failure when loading /admin/analytics (e.g., offline in DevTools before navigation). The page renders without a JavaScript crash or white screen. The choropleth section shows a graceful fallback (blank area or error message) — not an unhandled exception.
 result: skipped
-reason: iOS Safari blocks the Analytics page entirely when navigating offline ("Safari cannot access page") — the test scenario (page loaded then GeoJSON fetch fails) couldn't be reproduced without DevTools. Positive finding: the yellow offline banner on /admin confirmed the PWA offline detection is working.
+reason: "Deferred follow-up: covered later by 07-HUMAN-VERIFY-UAT.md test 6 (pass, DevTools request block). Original skip reason — iOS Safari blocks the Analytics page entirely when navigating offline ('Safari cannot access page') — the test scenario (page loaded then GeoJSON fetch fails) couldn't be reproduced without DevTools. Positive finding: the yellow offline banner on /admin confirmed the PWA offline detection is working."
 
 ### 12. Admin Map Leaflet Controls Above Bottom Nav (MOB-07)
 expected: On iOS Safari, navigate to /admin/map (admin map view). Look at the bottom area of the map. The Leaflet attribution ("Leaflet | © OpenStreetMap") and any map controls are visible ABOVE the bottom nav bar — not hidden behind it.
@@ -111,8 +111,9 @@ blocked: 0
     - "Add onKeyDown Enter → select first ward match (done in fix/07-corp-ward-filter-popover-clip)"
   debug_session: ""
 
-- truth: "Last item on /admin ops page is fully visible above the bottom nav bar — nothing clipped"
-  status: failed
+- gap_id: G-07-6
+  truth: "Last item on /admin ops page is fully visible above the bottom nav bar — nothing clipped"
+  status: resolved
   reason: "User reported: Last item is visible but bottom edge of box is clipped"
   severity: major
   test: 6
@@ -120,9 +121,12 @@ blocked: 0
   artifacts: []
   missing: []
   debug_session: ""
+  resolved_by: "07-10-PLAN.md"
+  resolved_at: "2026-12-24"
 
-- truth: "Last report card on /admin/reports is fully visible above the bottom nav bar — nothing clipped"
-  status: failed
+- gap_id: G-07-7
+  truth: "Last report card on /admin/reports is fully visible above the bottom nav bar — nothing clipped"
+  status: resolved
   reason: "User reported: The last report card is fully visible, the bottom edge of the box of the last report is hidden behind nav bar same like Ops. Rows view also has cramped layout with text wrapping and overlapping severity/status badges."
   severity: major
   test: 7
@@ -130,9 +134,12 @@ blocked: 0
   artifacts: []
   missing: []
   debug_session: ""
+  resolved_by: "07-10-PLAN.md"
+  resolved_at: "2026-12-24"
 
-- truth: "Chart tooltip on /admin/analytics uses human-readable category labels (e.g. 'Blocked Footpath'), not raw enum strings (e.g. 'blocked_footpath')"
-  status: failed
+- gap_id: G-07-9
+  truth: "Chart tooltip on /admin/analytics uses human-readable category labels (e.g. 'Blocked Footpath'), not raw enum strings (e.g. 'blocked_footpath')"
+  status: resolved
   reason: "User reported: Legend labels are readable but tooltip on tap shows raw enum strings like 'blocked_footpath : 2'. Both should be human-readable."
   severity: minor
   test: 9
@@ -140,9 +147,12 @@ blocked: 0
   artifacts: []
   missing: []
   debug_session: ""
+  resolved_by: "07-09-PLAN.md"
+  resolved_at: "2026-12-24"
 
-- truth: "Reports-per-week chart on /admin/analytics shows visible colored data lines on load"
-  status: failed
+- gap_id: G-07-8
+  truth: "Reports-per-week chart on /admin/analytics shows visible colored data lines on load"
+  status: resolved
   reason: "User reported: The dot on the chart appears only when I click on the chart — by default the chart is blank (no visible lines), only a single dot/tooltip appears on tap."
   severity: major
   test: 8
@@ -150,3 +160,23 @@ blocked: 0
   artifacts: []
   missing: []
   debug_session: ""
+  resolved_by: "07-13-PLAN.md"
+  resolved_at: "2026-12-24"
+
+- gap_id: G-07-3
+  truth: "Status chip filter uses AND logic with category; In progress chip shows only in_progress"
+  status: resolved
+  reason: "User reported: intersection does not work (Blocked + In Progress shows an Open report)"
+  severity: major
+  test: 3
+  resolved_by: "07-11-PLAN.md"
+  resolved_at: "2026-12-24"
+
+- gap_id: G-07-4
+  truth: "Hovering ward polygon interior shows ward name; clicking shows no black rectangle"
+  status: resolved
+  reason: "User reported: hover only works on boundary line"
+  severity: minor
+  test: 4
+  resolved_by: "07-12-PLAN.md"
+  resolved_at: "2026-12-24"
