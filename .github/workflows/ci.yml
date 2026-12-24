@@ -78,7 +78,9 @@ jobs:
 
       - name: Clippy (deny warnings)
         working-directory: backend
-        run: cargo clippy -- -D warnings
+        # uninlined_format_args is style-only; it warns by default in 1.88 but not
+        # in later releases.
+        run: cargo clippy -- -D warnings -A clippy::uninlined_format_args
 
       - name: Unit tests
         working-directory: backend
