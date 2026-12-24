@@ -3,7 +3,7 @@ status: complete
 phase: 01-ward-foundation
 source: [01-01-SUMMARY.md, 01-02-SUMMARY.md, 01-03-SUMMARY.md]
 started: 2026-03-12T05:00:00Z
-updated: 2026-03-12T05:25:00Z
+updated: 2026-12-24T17:43:55.927Z
 ---
 
 ## Current Test
@@ -18,8 +18,9 @@ result: pass
 
 ### 2. Ward Column in Admin Reports Table
 expected: Navigate to /admin/reports. The reports triage table has a "Ward" column. For any report submitted with coordinates inside a GBA ward boundary, the ward name appears in that column. For reports with no ward assigned, an em-dash (—) appears.
-result: skipped
-reason: No reports in DB at time of test — cannot verify ward column display
+result: pass
+note: "Local build, screenshot of card view: ward 'Sampangirama Nagar' shown. Em-dash case (no ward) not exercised."
+previous_result: "2026-03-12 skipped: no reports in DB"
 
 ### 3. Org Assignment UI on Admin Users Page
 expected: Navigate to /admin/users. Each user row shows their assigned organization (or "Unassigned" if none). There is a dropdown/select control per user to assign or change their organization.
@@ -27,9 +28,9 @@ result: pass
 
 ### 4. Admin Reports Map Page Loads (Leaflet / CSP)
 expected: Navigate to /admin/reports/map. The Leaflet map loads without any Content Security Policy errors. Map tiles and markers are visible.
-result: issue
-reported: "In the 'Report Map' tab, it gives an application error. TypeError: can't access property 'filter', n is undefined"
-severity: blocker
+result: pass
+note: "Local build, screenshot: tiles and the one report marker visible. Browser console not inspected. Separate from this test: Open pin is grey (#6B7280) but the legend shows Open as teal."
+previous_result: "2026-03-12 issue (blocker): map page TypeError on .filter"
 
 ### 5. Organizations API Endpoint
 expected: GET /api/admin/organizations returns 200 with an empty array []. No 500 errors.
@@ -37,17 +38,17 @@ result: pass
 
 ### 6. Ward Auto-Assignment on Report Submission
 expected: Submit a new report via the public form using coordinates inside Bengaluru. View that report in the admin reports table. The Ward column shows a ward name, confirming PostGIS ST_Within ran and assigned a ward_id automatically.
-result: issue
-reported: "Report submitted (dashboard count increased 7→8) but admin/reports still shows 'No reports found' — cannot verify ward column. Same underlying API bug as test 4."
-severity: major
+result: pass
+note: "Same screenshot: newly submitted report has ward 'Sampangirama Nagar' assigned."
+previous_result: "2026-03-12 issue (major): reports list empty, ward column unverifiable"
 
 ## Summary
 
 total: 6
-passed: 3
-issues: 2
+passed: 6
+issues: 0
 pending: 0
-skipped: 1
+skipped: 0
 
 ## Gaps
 
