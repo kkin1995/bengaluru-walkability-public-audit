@@ -61,6 +61,42 @@
 
 ---
 
+## Milestone: v1.1 — Stabilise, Launch, and Triage
+
+**Shipped:** 2026-06-24 (closed 2026-12-24)
+**Phases:** 3 | **Plans:** 22
+
+### What Was Built
+- Phase 5: 13 field-test bugs fixed (EXIF orientation baking, iOS Safari tiles via CSP, single-Open status history, date-based counters, canonical location_source)
+- Phase 6: nammadaari.com coming-soon page; main/staging auto-deploy with staging isolated on port 3011
+- Phase 7: admin ward/corporation queue filter, public map category/status chips and ward overlay, before/after resolution photo, mobile Safari admin fixes
+
+### What Worked
+- Starting the milestone from a real-device field test gave a concrete, countable bug list (13 FIX items)
+- A single shared helper (`publicStatusMatches()`) removed a whole class of count/render drift
+- The milestone audit caught a missing Phase 7 VERIFICATION.md and a false-positive integration blocker before close
+
+### What Was Inefficient
+- REQUIREMENTS.md FIX-01..13 were never ticked after Phase 5 verified, so the close gate flagged 13 "unchecked" requirements that were actually satisfied
+- Phase 7 shipped 13 plans, most of them bug-fix follow-ups found in UAT, and its VERIFICATION.md was written only at audit time
+- One v1.0 verification report used `status: complete`, outside the accepted vocabulary, which blocked the close audit until normalised
+- 15 stale UAT/verification/debug items carried across two milestones and were bulk-acknowledged instead of resolved
+
+### Patterns Established
+- feature/fix branches -> staging -> main at milestone close, with the staging stack isolated on its own port and volumes
+- Public/admin parity: filter and status logic shared through one helper
+
+### Key Lessons
+1. Tick requirement checkboxes in the same step that marks a phase verified, so the close gate reflects reality
+2. Run the verifier at phase end; do not leave VERIFICATION.md for the milestone audit
+3. Treat `human_needed` as a short-lived state: schedule the live check, or the backlog compounds at every milestone close
+4. Use only `passed | gaps_found | human_needed` in verification frontmatter
+
+### Cost Observations
+- Model mix, session count: not tracked this milestone
+
+---
+
 ## Cross-Milestone Trends
 
 ### Process Evolution
@@ -68,9 +104,16 @@
 | Milestone | Phases | Plans | Inserted Phases | Key Change |
 |-----------|--------|-------|-----------------|------------|
 | v1.0 MVP | 18 | 59 | 14 of 18 | First milestone; established all core patterns |
+| v1.1 Stabilise, Launch, and Triage | 3 | 22 | 0 of 3 | Field-test-driven bug list; staging/main branching and CI/CD |
 
 ### Top Lessons (v1.0)
 
 1. Scope security + infra upfront — they're prerequisites, not polish
 2. Smoke-test integrations immediately after each phase; don't wait for UAT
 3. Verify FK chains are populated before writing analytics queries that JOIN through them
+
+### Top Lessons (v1.1)
+
+1. Tick requirements when a phase verifies, not at milestone close
+2. Run the verifier per phase; resolve `human_needed` before it accumulates
+3. Keep verification frontmatter within the accepted status set
