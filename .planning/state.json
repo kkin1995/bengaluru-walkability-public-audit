@@ -1,0 +1,118 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": "v1.1 — Stabilise, Launch, and Triage",
+  "phases": [
+    {
+      "number": "1",
+      "name": "Ward Foundation",
+      "status": "pending"
+    },
+    {
+      "number": "2",
+      "name": "Anti-Abuse and Data Quality",
+      "status": "pending"
+    },
+    {
+      "number": "02.1",
+      "name": "OWASP Hardening",
+      "status": "pending"
+    },
+    {
+      "number": "02.2",
+      "name": "Staging Deployment",
+      "status": "pending"
+    },
+    {
+      "number": "02.3",
+      "name": "UAT Bug Fixes",
+      "status": "pending"
+    },
+    {
+      "number": "02.3.1",
+      "name": "Walkable BLR UI Redesign",
+      "status": "pending"
+    },
+    {
+      "number": "02.3.2",
+      "name": "Frontend Gap-fill",
+      "status": "pending"
+    },
+    {
+      "number": "02.4",
+      "name": "Self-Hosted Infrastructure",
+      "status": "pending"
+    },
+    {
+      "number": "02.4.1",
+      "name": "Security Hardening",
+      "status": "pending"
+    },
+    {
+      "number": "02.5",
+      "name": "Admin Portal UI Redesign",
+      "status": "pending"
+    },
+    {
+      "number": "02.6",
+      "name": "Build Metadata & Version Stamping",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Government Triage Workflow",
+      "status": "pending"
+    },
+    {
+      "number": "3.1",
+      "name": "Admin Report Detail Split Layout",
+      "status": "pending"
+    },
+    {
+      "number": "3.2",
+      "name": "Chart Period Filter + Attribution",
+      "status": "pending"
+    },
+    {
+      "number": "3.3",
+      "name": "Intake Chart + Attribution Fallback",
+      "status": "pending"
+    },
+    {
+      "number": "3.4",
+      "name": "Org Auto-assign + Compact Nav",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Export and Public Analytics",
+      "status": "pending"
+    },
+    {
+      "number": "04.1",
+      "name": "Ward-Org Link Gap Closure",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "UAT Stabilisation",
+      "status": "complete"
+    },
+    {
+      "number": "6",
+      "name": "Production Launch + Git Branching",
+      "status": "complete"
+    },
+    {
+      "number": "7",
+      "name": "Admin Triage UX + Public Map",
+      "status": "complete"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress",
+    "label": "Show progress",
+    "reason": "Unsure of state — showing progress"
+  },
+  "updated_at": "2026-12-24T16:53:26.403Z"
+}

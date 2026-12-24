@@ -1,3 +1,10 @@
+---
+audit_acknowledged:
+  milestone: v1.1
+  at: 2026-12-24
+  gap_snapshot: "unknown::scenarios=0"
+---
+
 # Phase 7 UAT Checklist
 
 **Phase:** 07 — Admin Triage UX + Public Map

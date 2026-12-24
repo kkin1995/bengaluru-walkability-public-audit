@@ -1,18 +1,20 @@
 ---
-gsd_state_version: 1.0
+gsd_state_version: "1.0"
 milestone: v1.1
 milestone_name: Stabilise, Launch, and Triage
-current_phase: 07
-status: "Phase 07 shipped — PR #22 (updated)"
+status: completed
 stopped_at: Phase 07 UAT complete — all 4 re-verify2 tests pass, milestone v1.1 complete
-last_updated: "2026-06-24T13:40:13.699Z"
-last_activity: 2026-06-24
+last_updated: "2026-12-24T16:53:26.396Z"
+last_activity: 2026-12-24
+last_activity_desc: Milestone v1.1 completed and archived
+state_head: 051f624be3ab15e545a7129f8885563d66b3ede5
 progress:
-  total_phases: 21
+  total_phases: 3
   completed_phases: 21
-  total_plans: 81
+  total_plans: 22
   completed_plans: 81
   percent: 100
+current_phase: 07
 current_phase_name: admin-triage-ux-public-map
 ---
 
@@ -27,11 +29,10 @@ See: .planning/PROJECT.md (updated 2026-06-05 after v1.1 roadmap created)
 
 ## Current Position
 
-Phase: 07
-Status: Phase 07 shipped — PR #22 (updated)
-Last activity: 2026-06-24
-
-Progress: [██████████] 100%
+Phase: Milestone v1.1 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-12-24 — Milestone v1.1 completed and archived
 
 ## Performance Metrics
 
@@ -98,7 +99,7 @@ None.
 
 ### Blockers/Concerns
 
-- [Phase 5]: 13 bugs confirmed on iPhone iOS 26.5 (staging.nammadaari.com); some (FIX-04, FIX-05 — Leaflet iOS Safari) may require CSP or tile-provider changes; verify environment parity before fixing
+None open for the next milestone (v1.1 blockers resolved).
 
 ## Deferred Items
 
@@ -110,8 +111,32 @@ Items carried forward from v1.0 close (2026-06-01):
 | tech_debt | AdminReport.image_url vs image_path type mismatch (WARNING-02/03) | deferred | Fallback in reports/[id]/page.tsx:75 prevents crash; may surface in FIX-01 |
 | verification_gap | 6 phases at human_needed status | deferred | Live-deploy UAT outstanding from v1.0 |
 
+Items acknowledged and deferred at v1.1 milestone close (2026-12-24):
+
+| Category | Item | Status | Deferred At | Milestone |
+|----------|------|--------|-------------|-----------|
+| debug_sessions | map-report-load-intermittent | awaiting_human_verify | 2026-12-24 | v1.1 |
+| todos | auto-assign-org-from-ward.md | (presence-only) | 2026-12-24 | v1.1 |
+| uat_gaps | 02.5/02.5-HUMAN-UAT.md | passed | 2026-12-24 | v1.1 |
+| uat_gaps | 02.5/02.5-STAGING-UAT-2026-05-24.md | open | 2026-12-24 | v1.1 |
+| uat_gaps | 03/03-UAT-ISSUES.md | unknown | 2026-12-24 | v1.1 |
+| uat_gaps | 03.1/03.1-UAT-ISSUES.md | open | 2026-12-24 | v1.1 |
+| uat_gaps | 03.3/03.3-UAT-ISSUES.md | open | 2026-12-24 | v1.1 |
+| uat_gaps | 07/07-UAT-CHECKLIST.md | unknown | 2026-12-24 | v1.1 |
+| verification_gaps | 02.2/02.2-VERIFICATION.md | human_needed | 2026-12-24 | v1.1 |
+| verification_gaps | 02.4/02.4-VERIFICATION.md | human_needed | 2026-12-24 | v1.1 |
+| verification_gaps | 02.6/02.6-VERIFICATION.md | human_needed | 2026-12-24 | v1.1 |
+| verification_gaps | 03.2/03.2-VERIFICATION.md | human_needed | 2026-12-24 | v1.1 |
+| verification_gaps | 03.3/03.3-VERIFICATION.md | human_needed | 2026-12-24 | v1.1 |
+| verification_gaps | 03.4/03.4-VERIFICATION.md | human_needed | 2026-12-24 | v1.1 |
+| verification_gaps | 04.1/04.1-VERIFICATION.md | human_needed | 2026-12-24 | v1.1 |
+
 ## Session Continuity
 
 Last session: 2026-06-24T09:00:00Z
 Stopped at: Phase 07 complete, milestone v1.1 complete — ready for /gsd-complete-milestone v1.1
 Resume file: None
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone

@@ -1,17 +1,5 @@
 # Bengaluru Walkability Public Audit
 
-## Current Milestone: v1.1 Stabilise, Launch, and Triage
-
-**Goal:** Fix all live UAT issues found in the v1.0 field test, ship nammadaari.com with a coming soon page, wire the main/staging/feature branching workflow for CI/CD, and improve admin triage UX + public map for daily use.
-
-**Target features:**
-- UAT stabilisation: 11 confirmed bugs fixed (1 critical, 1 high, 7 medium, 3 low)
-- Production launch: coming soon page on nammadaari.com + Git branching model wired for main/staging/feature branches
-- Admin triage UX: ward/corporation filter in queue, before/after resolution photo on public detail page
-- Public map: category + status filters, ward boundary polygon overlay
-
----
-
 ## What This Is
 
 A civic-tech platform where citizens photograph and geolocate subpar pedestrian infrastructure in Bengaluru. Reports are automatically ward-tagged, visible on a public map, and feed into a full government triage workflow (GBA / BBMP corporations) for resolution. Admins get a redesigned analytics dashboard with ward choropleth, corporation resolution rates, and streaming export. Long-term, the accumulated data will power a Priority Walking Network (PWN) algorithm to guide infrastructure investment toward maximum public transit ridership impact.
@@ -152,34 +140,38 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 - ✓ SQL-string unit tests guard ILIKE pattern drift + ::float8 cast in CORP_ANALYTICS_SQL — Phase 04.1 (NF-04.1-B)
 - ✓ AdminReport TypeScript interface: corporation: string | null field, no as-unknown-as cast — Phase 04.1 (NF-04.1-C)
 
+**v1.1 — Stabilise, Launch, and Triage (shipped 2026-06-24):**
+
+*Phase 5 — UAT Stabilisation (13 field-test bugs from live iPhone UAT):*
+- ✓ Public report detail page renders submitted photo for unauthenticated users — v1.1 (FIX-01)
+- ✓ "Report another" CTA and map FAB route to `/` instead of deprecated `/report` — v1.1 (FIX-02/03)
+- ✓ Leaflet tiles load in iOS Safari on citizen Step 2 and admin detail (nginx CSP img-src/connect-src for OSM) — v1.1 (FIX-04/05)
+- ✓ EXIF orientation baked into pixels before EXIF strip (upright photos in admin) — v1.1 (FIX-06)
+- ✓ Exactly one "Open" entry in public STATUS HISTORY; shared `publicStatusMatches()` bucket helper — v1.1 (FIX-07)
+- ✓ Admin "+N today" counter is date-based, independent of current status — v1.1 (FIX-08)
+- ✓ Admin dashboard scrolls on iOS Safari without rubber-banding — v1.1 (FIX-09)
+- ✓ GPS shown to submitter at 3dp (~111m) — v1.1 (FIX-10)
+- ✓ Admin footer BUILD_HASH wired to NEXT_PUBLIC_BUILD_HASH — v1.1 (FIX-11; Vercel build command is an operator config step)
+- ✓ Ward attribution label "Auto-detected" consistent across citizen flow — v1.1 (FIX-12)
+- ✓ LOCATION_SRC uses GPS_API / MANUAL_ADJUST / EXIF_GPS (migrations 015/016) — v1.1 (FIX-13)
+
+*Phase 6 — Production Launch + Git Branching Workflow:*
+- ✓ nammadaari.com coming-soon page with @nammadaariblr Instagram CTA — v1.1 (LAUNCH-01)
+- ✓ `main` auto-deploys to nammadaari.com via Cloudflare Tunnel + GitHub Actions — v1.1 (LAUNCH-02)
+- ✓ `staging` auto-deploys to staging.nammadaari.com; staging stack isolated on port 3011 — v1.1 (LAUNCH-03)
+- ✓ Branching workflow documented in DEPLOYMENT.md (feature/fix → staging → main at milestone close) — v1.1 (LAUNCH-04)
+- ✓ GSD branching config: `fix/*`/`feat/*` default, direct commits to main/staging guarded — v1.1 (LAUNCH-05)
+
+*Phase 7 — Admin Triage UX + Public Map:*
+- ✓ Admin queue filter by ward or corporation (searchable popovers, 369 wards) — v1.1 (TRIAGE-01)
+- ✓ Public `/map` category and status filter chips with AND logic — v1.1 (TRIAGE-02/03)
+- ✓ Toggleable ward boundary overlay on public `/map` (public `/api/wards/boundaries`, 24h edge cache) — v1.1 (TRIAGE-04)
+- ✓ Before/after resolution photo on public report detail page — v1.1 (TRIAGE-05)
+- ✓ Mobile Safari admin layout and analytics chart fixes; `bake_orientation` unit test — v1.1
+
 ### Active
 
-#### v1.1 — UAT Stabilisation
-- [ ] Photos broken on public report detail page (PUBLIC_URL / image_url fallback) — UAT-01-06
-- [ ] "Report another" + map FAB route to deprecated /report instead of / — UAT-01-05
-- [ ] Leaflet map tiles blank in iOS Safari on citizen Step 2 + admin detail map — UAT-01-03/09
-- [ ] Report photo rotated 90° in admin — EXIF orientation stripped before baking rotation — UAT-01-07
-- [ ] Duplicate "Open" entries in public STATUS HISTORY when admin acknowledges — UAT-01-10
-- [ ] Admin "+N today" counter decrements on status changes — UAT-01-11
-- [ ] Admin dashboard rubber-bands back to top on scroll release (iOS Safari) — UAT-01-12
-- [ ] GPS coordinates shown at 4dp (~11m) in citizen submission form; should be 3dp — UAT-01-02
-- [ ] BUILD_HASH: 0000000 in admin footer — build-time env var not injected — UAT-01-01
-- [ ] Ward attribution label inconsistency: "Auto-detected" vs "Auto-routed" — UAT-01-04
-- [ ] LOCATION_SRC: MANUAL_PIN label misleading (GPS_API / MANUAL_ADJUST) — UAT-01-08
-
-#### v1.1 — Production Launch + Git Branching Workflow ✓ Complete — Phase 06
-- ✓ nammadaari.com coming soon page with @nammadaariblr Instagram CTA — Phase 06 (LAUNCH-01)
-- ✓ Git branching model: main → nammadaari.com, staging → staging.nammadaari.com; feature/fix branches merge to staging; staging merges to main at milestone completions — Phase 06 (LAUNCH-04/05)
-- ✓ CI/CD auto-deploy from both main and staging branches (5-job deploy.yml, live-verified) — Phase 06 (LAUNCH-02/03)
-- ✓ Domain-switch infrastructure: staging stack isolated on port 3011, concurrent with production — Phase 06 (LAUNCH-03)
-
-#### v1.1 — Admin Triage UX + Public Map ✓ Complete — Phase 07
-- ✓ Ward/corporation filter in admin reports queue (searchable corp + ward popovers, Enter key, 369 wards) — Phase 07 (TRIAGE-01)
-- ✓ Category + status filter chips on public /map with correct AND intersection logic — Phase 07 (TRIAGE-02, TRIAGE-03)
-- ✓ Ward boundary polygon overlay on public /map (hover tooltip, transparent fill hit area, no focus artifact, marker clicks not swallowed) — Phase 07 (TRIAGE-04)
-- ✓ Before/after resolution photo comparison on public report detail page — Phase 07 (TRIAGE-05)
-- ✓ Mobile Safari admin layout fixed (bottom nav clearance, compact row layout, analytics chart lines, choropleth) — Phase 07 (MOB-01–MOB-07)
-- ✓ bake_orientation unit test for EXIF orientation=6 — Phase 07 (TEST-01)
+(None committed — define with `/gsd-new-milestone`.)
 
 #### Future — Notifications
 - [ ] Weekly email digest to GBA admins: new report count in their ward/corporation
@@ -197,11 +189,12 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 
 ## Context
 
-**Current codebase state (v1.0):**
-- Backend: ~10,725 lines of Rust (Axum, SQLx, PostGIS, Argon2id, tower-http)
-- Frontend: ~29,415 lines of TypeScript/TSX (Next.js 14 App Router, Leaflet, recharts)
-- 14 PostgreSQL migrations (through 014_link_wards_to_organisations.sql)
-- 683 git commits over 89 days (2026-03-04 → 2026-06-01)
+**Current codebase state (v1.1):**
+- Backend: ~11,400 lines of Rust (Axum, SQLx, PostGIS, Argon2id, tower-http)
+- Frontend: ~31,400 lines of TypeScript/TSX (Next.js 14 App Router, Leaflet, recharts)
+- 16 PostgreSQL migrations (through 016_rename_location_source_data.sql)
+- 792 git commits (2026-03-04 → 2026-06-24)
+- Live at nammadaari.com (coming-soon page); full citizen app on staging.nammadaari.com until staging → main merge
 - Self-hosted: Arch Linux desktop + Cloudflare Tunnel + Vercel frontend
 
 **Stakeholder path to launch:** Soft launch planned alongside Walkaluru (started by Arun Pai) which has GBA support. MVP shipped and ready for GBA presentation. Multi-tier government workflow is live; GBA org structure TBD pending engagement with Arun Pai.
@@ -210,10 +203,12 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 
 **Data downstream use:** Reports feed three audiences — GBA planners (budget/repair prioritization via admin analytics), Walkaluru advocates (press, lobbying via public stats/GeoJSON export), and the future PWN algorithm (routing optimization using complaints + BMTC bus stops + Namma Metro stops).
 
-**Known tech debt (v1.0):**
+**Known tech debt (carried into next milestone):**
 - Dedup job excludes `resolved` but not `closed` from matching pool (dedup_job.rs:19)
 - Dashboard activity feed hardcoded — no activity log API (intentional per D-13)
-- 6 phases at `human_needed` verification status — code verified, live browser confirmation pending
+- 7 v1.0-era phases at `human_needed` verification status, plus stale UAT files and 1 debug session (map-report-load-intermittent) — acknowledged and deferred at v1.1 close (see STATE.md Deferred Items)
+- FIX-11 BUILD_HASH needs the Vercel build command configured by the operator
+- staging → main merge pending: replaces the coming-soon page with the full citizen app
 - AdminReport.image_url type mismatch vs backend image_path; fallback in reports/[id]/page.tsx:75 prevents crash
 
 ## Constraints
@@ -233,11 +228,16 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 | PostGIS for spatial storage | Enables ward-level queries, proximity dedup, future PWN algorithm input | ✓ Good |
 | Multi-tier gov routing (flexible org table) | GBA structure not yet confirmed — build adaptable workflow, not hardcoded org chart | ✓ Good — wards linked to corps geographically via Phase 04.1 |
 | Self-hosted on Arch Linux + Cloudflare Tunnel | Railway subscription expired; Cloudflare free tier + home desktop avoids recurring infra cost | ✓ Good |
-| Soft launch with Walkaluru/GBA | External credibility and immediate real-world data vs. solo launch | — Pending (soft launch ready as of v1.0) |
+| Soft launch with Walkaluru/GBA | External credibility and immediate real-world data vs. solo launch | — Pending (coming-soon live; full launch awaits staging → main merge) |
 | PWN algorithm deferred | Need minimum 6–12 months of real report data to make algorithm meaningful | ✓ Good — data collection begins at soft launch |
 | geohash precision=6 for rate limiting | ~1.2km × 0.6km cells — allows walking citizen to report multiple issues while throttling same-location floods | ✓ Good |
 | SHA256 before EXIF strip for dedup | Re-uploads of same photo match regardless of client-side EXIF handling | ✓ Good |
 | plain REFRESH MATERIALIZED VIEW (not CONCURRENTLY) | Constant-expression index incompatible with CONCURRENTLY; <50ms lock at MVP scale is acceptable | ✓ Good |
+| main/staging/feature branching with staging port isolation (3011) | Test releases on a live stack without touching production; merge to main only at milestone close | ✓ Good — live-verified in Phase 6 |
+| Coming-soon page on production before public launch | Secure the domain and Instagram CTA while GBA engagement continues | ✓ Good |
+| Bake EXIF orientation into pixels before stripping EXIF | Privacy-preserving strip must not lose rotation | ✓ Good — unit-tested (TEST-01) |
+| Single `publicStatusMatches()` helper for status buckets | Eliminates count/render drift between public views | ✓ Good |
+| Public `/api/wards/boundaries` with 24h nginx + Cloudflare caching | 369 polygons are static; avoids repeated heavy payloads | ✓ Good |
 
 ## Evolution
 
@@ -257,4 +257,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-24 — after Phase 07 (Admin Triage UX + Public Map) — milestone v1.1 complete*
+*Last updated: 2026-12-24 after v1.1 milestone*
