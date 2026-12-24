@@ -4,6 +4,9 @@ type: feature
 priority: low
 milestone: next
 created: 2026-05-31
+audit_acknowledged:
+  milestone: v1.1
+  at: 2026-12-24
 ---
 
 ## What

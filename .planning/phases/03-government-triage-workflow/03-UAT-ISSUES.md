@@ -1,3 +1,10 @@
+---
+audit_acknowledged:
+  milestone: v1.1
+  at: 2026-12-24
+  gap_snapshot: "unknown::scenarios=0"
+---
+
 # Phase 03 UAT Issues — Logged 2026-05-26
 
 Source: Screenshots from manual UAT session after Wave 3 deployment.
