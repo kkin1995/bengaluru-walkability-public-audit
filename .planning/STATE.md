@@ -3,10 +3,10 @@ gsd_state_version: "1.0"
 milestone: v1.2
 milestone_name: Org Scoping Security
 status: planning
-last_updated: "2026-12-24T18:44:05.509Z"
+last_updated: "2026-12-24T18:48:30.000Z"
 last_activity: 2026-12-25
 progress:
-  total_phases: 0
+  total_phases: 5
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -17,18 +17,19 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-05 after v1.1 roadmap created)
+See: .planning/PROJECT.md (updated 2026-12-25)
 
 **Core value:** Citizens can report a broken footpath in 60 seconds and the government can act on it
-**Current focus:** Milestone v1.1 complete — ready for /gsd-complete-milestone
+**Current focus:** Phase 8 — Organisation-Scoped Report Views
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 8 of 12 (Organisation-Scoped Report Views)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-12-25 — Milestone v1.2 started
+Status: Ready to plan
+Last activity: 2026-12-25 — v1.2 roadmap created (Phases 8-12, 17/17 requirements mapped)
 
+Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
@@ -36,58 +37,25 @@ Last activity: 2026-12-25 — Milestone v1.2 started
 
 - Total plans completed (v1.0): 59
 - Average duration: ~15 min/plan
-- Total execution time: ~89 days
 
-**By Phase (v1.1):**
+**By Phase (v1.2):**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 5. UAT Stabilisation | TBD | — | — |
-| 6. Production Launch | TBD | — | — |
-| 7. Triage UX + Map | TBD | — | — |
-| 06 | 5 | - | - |
-| 07 | 13 | - | - |
+| - | - | - | - |
 
 *Updated after each plan completion*
-| Phase 07 P03 | 1 min | 1 tasks | 1 files |
-| Phase 07 P06 | 2min | 1 tasks | 1 files |
-| Phase 07 P05 | 3min | - tasks | - files |
-| Phase 07 P07 | 20min | 3 tasks | 7 files |
-| Phase 07 P11 | 137s | 3 tasks | 4 files |
-| Phase 07 P11 | 137 | 3 tasks | 4 files |
-| Phase 07 P12 | 15min | 3 tasks | 2 files |
-| Phase 07 P13 | 6m | 2 tasks | 2 files |
-| Phase 07 P13 | 20m | 3 tasks | 3 files |
 
 ## Accumulated Context
 
 ### Decisions
 
-Key decisions from Phase 06 (see PROJECT.md Key Decisions for full log):
+Full log in PROJECT.md Key Decisions. Recent ones affecting v1.2:
 
-- [Phase 06]: Staging nginx runs on host port 3011 (production owns 80) — both stacks can run concurrently on same LXC; volumes postgres_staging_data + uploads_staging isolated
-- [Phase 06]: deploy.yml uses full ref path `refs/heads/staging` / `refs/heads/main` in if: conditions — prevents branch-routing ambiguity
-- [Phase 06]: frontend parked behind `profiles: [frontend-only]` in staging compose — staging stack starts db + backend + nginx only
-- [Phase 06]: GSD config.json branching section added — /gsd-ship now routes PRs to staging; milestone merges go staging → main
-
-Key decisions from Phase 07, Plan 01:
-
-- [Phase 07-01]: corporation_id filter uses subquery pattern (reports.ward_id IN SELECT id FROM wards WHERE org_id = $N) rather than JOIN — keeps WHERE builder composable and additive on org_id CTE scoping
-- [Phase 07-01]: ward_id and corporation_id typed as Option<Uuid> on AdminReportFilters — Axum Query extractor rejects non-UUID at deserialization (no explicit validation needed)
-- [Phase 07-01]: build_export_where_clause passes None, None for ward/corp — export filtering is out of scope for Phase 07 (D-04)
-- [Phase ?]: 07-03 complete
-- [Phase ?]: [Phase 07-03]: Used 756x1008 proxy (1/4-scale of iPhone 3024x4032) for bake_orientation orientation=6 test - TEST-01 acceptance criterion satisfied
-- [Phase ?]: [Phase 07-06]: Used inline CSS class + @media query for SSR-safe before/after photo grid in Next.js server component (avoids JS window width check)
-- [Phase ?]: [Phase 07-06]: Resolution URL via split('/uploads/').pop() (FIX-01 pattern); date from last resolved/closed history entry; corp from ward_hierarchy?.corporation fallback 'GBA'
-- [Phase 07-04]: Custom popover with position:absolute (not fixed) for corp/ward selects — iOS Safari scroll offset bug avoided; no third-party dropdown library (T-07-SC mitigated)
-- [Phase 07-04]: corpIdRef + wardIdRef mirror categoryRef/statusRef pattern — avoids stale closure in fetchReports when geographic filters change
-- [Phase ?]: [Phase 07-05]: STATUS_CHIPS uses publicStatusLabel; In progress = acknowledged|assigned|in_progress per D-07
-- [Phase ?]: [Phase 07-05]: WardBoundaryLayer inside ReportsMap.tsx ssr:false; CSS var resolved at render with oklch fallback for Leaflet SVG
-- [Phase 07-08]: TRIAGE-02 category chips confirmed pre-existing in map/page.tsx — smoke-verify only, no code change
-- [Phase 07-08]: UAT verified on local Docker stack; ward-name-on-tap and corp-name text-search deferred as future enhancements
-- [Phase 07-12]: Defense-in-depth focus suppression: CSS outline:none on .leaflet-interactive + programmatic blur() on ward polygon click — wardStyle fill:true/fillOpacity:0 left unchanged so TRIAGE-04 hover tooltip does not regress
-- [Phase ?]: TrendChart uses useRef+ResizeObserver+useState to measure container width; LineChart renders only when width>0 — MOB-03 deferred-measurement race eliminated
-- [Phase ?]: [Phase 07-13]: transformTrendData normalizes sparse category data — zero-fills missing category/week pairs so Recharts draws continuous line segments (second root cause of MOB-03)
+- [v1.2]: Accounts with no organisation get no access; only super-admins are global
+- [v1.2]: Scoped users reassign reports only within their own subtree
+- [v1.2 roadmap]: Account assignment (Phase 10) lands before default deny (Phase 11)
+- [Phase 07-01]: corporation_id filter is additive on the org_id CTE scoping; exports do not pass ward/corporation filters (D-04)
 
 ### Pending Todos
 
@@ -95,7 +63,10 @@ None.
 
 ### Blockers/Concerns
 
-None open for the next milestone (v1.1 blockers resolved).
+- [Phase 8] Report scope follows `reports.assigned_org_id`, falling back to the ward's organisation (`wards.org_id`) when none is assigned. Current scoped queries use only the ward's.
+- [Phase 8] The real-database test harness needs PostGIS in CI; the backend CI job runs `cargo test` with no database service.
+- [Phase 11] Confirm an active super-admin exists in staging and production before deploy. Unknown: the audit ran no database, and migration 003 did not backfill the flag.
+- [Phase 11] The single staging to main merge delivers assignment and lockout together unless Phase 10 is merged first.
 
 ## Deferred Items
 
@@ -129,10 +100,10 @@ Items acknowledged and deferred at v1.1 milestone close (2026-12-24):
 
 ## Session Continuity
 
-Last session: 2026-06-24T09:00:00Z
-Stopped at: Phase 07 complete, milestone v1.1 complete — ready for /gsd-complete-milestone v1.1
+Last session: 2026-12-25
+Stopped at: v1.2 roadmap written, awaiting approval (not committed)
 Resume file: None
 
 ## Operator Next Steps
 
-- Start the next milestone with /gsd-new-milestone
+- Run `/gsd-discuss-phase 8`

@@ -4,7 +4,7 @@
 **Core Value:** Citizens can report a broken footpath in 60 seconds and the government can act on it
 **Source:** `.planning/milestones/v1.0-phases/01-ward-foundation/01-SECURITY.md` (threat IDs in brackets)
 
-"In scope" means reports of the user's own organisation and those under it. Super-admins see everything.
+"In scope" means reports whose organisation is the user's own or one under it. A report's organisation is its assigned organisation, or its ward's organisation when none is assigned. Super-admins see everything.
 
 ## v1.2 Requirements
 
@@ -20,7 +20,7 @@
 
 ### Accounts and access
 
-- [ ] **ACC-01**: A non-super-admin with no organisation can see and change no reports (T-01-09)
+- [ ] **ACC-01**: A non-super-admin with no organisation can see and change no reports or accounts (T-01-09)
 - [ ] **ACC-02**: A scoped admin cannot clear their own organisation, create an unscoped account, or manage accounts outside their subtree (T-01-05)
 - [ ] **ACC-03**: A deactivated user loses access on their next request (T-01-10)
 - [ ] **ACC-04**: An admin can see and assign a user's organisation on the Users page, and sees an error if it fails (T-01-08)
@@ -52,6 +52,26 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| SCOPE-01 | Phase 8 | Pending |
+| SCOPE-02 | Phase 8 | Pending |
+| SCOPE-03 | Phase 9 | Pending |
+| SCOPE-04 | Phase 8 | Pending |
+| SCOPE-05 | Phase 8 | Pending |
+| SCOPE-06 | Phase 9 | Pending |
+| SCOPE-07 | Phase 8 | Pending |
+| ACC-01 | Phase 11 | Pending |
+| ACC-02 | Phase 10 | Pending |
+| ACC-03 | Phase 11 | Pending |
+| ACC-04 | Phase 10 | Pending |
+| ACC-05 | Phase 10 | Pending |
+| AUDIT-01 | Phase 10 | Pending |
+| HARD-01 | Phase 12 | Pending |
+| HARD-02 | Phase 9 | Pending |
+| HARD-03 | Phase 12 | Pending |
+| VER-01 | Phase 9 | Pending |
+
+**Coverage:** 17 v1.2 requirements, 17 mapped to phases, 0 unmapped.
 
 ---
 *Requirements defined: 2026-12-25*
+*Traceability updated: 2026-12-25 (roadmap created, Phases 8-12)*

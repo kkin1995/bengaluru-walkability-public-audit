@@ -255,6 +255,7 @@ v1.2 Org Scoping Security — see Current Milestone above; detail in `.planning/
 | Bake EXIF orientation into pixels before stripping EXIF | Privacy-preserving strip must not lose rotation | ✓ Good — unit-tested (TEST-01) |
 | Single `publicStatusMatches()` helper for status buckets | Eliminates count/render drift between public views | ✓ Good |
 | Accounts with no organisation get no access; only super-admins are global | Default-global silently unscoped new and orphaned accounts (T-01-09) | — Pending |
+| Report scope follows the assigned organisation, falling back to the ward's | Reassignment then actually hands a report over | — Pending |
 | Scoped users reassign only within their own subtree | Org scope is an access-control boundary | — Pending |
 | Public `/api/wards/boundaries` with 24h nginx + Cloudflare caching | 369 polygons are static; avoids repeated heavy payloads | ✓ Good |
 
