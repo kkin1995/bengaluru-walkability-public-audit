@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y \
 ENV CC=clang
 
 # Cache dependencies by building a dummy main first
-COPY Cargo.toml ./
+COPY Cargo.toml Cargo.lock ./
 RUN mkdir src && echo 'fn main() {}' > src/main.rs
 RUN cargo build --release 2>/dev/null || true
 RUN rm -rf src
