@@ -8,6 +8,23 @@ A civic-tech platform where citizens photograph and geolocate subpar pedestrian 
 
 Citizens can report a broken footpath in 60 seconds and the government can act on it — every report is a data point that builds the case for systemic walkability investment.
 
+## Current Milestone: v1.2 Org Scoping Security
+
+**Goal:** Make organisation scoping a real access-control boundary, so a user sees and changes only the reports of their own organisation and those under it.
+
+**Target features:**
+- Working org-scoped report list and counts
+- Scope enforced on report detail, exports, duplicates list and every report change
+- Scoped admins cannot unscope themselves or create global accounts
+- Accounts with no organisation get no access; only super-admins are global
+- Scoped users reassign reports only within their own subtree
+- Org assignment audit log and working assignment UI
+- Org-scoped stats and analytics; deactivated users cut off immediately
+- Public ward boundaries endpoint rate limited or cached
+- Resolve-endpoint CSRF and admin security headers verified, and fixed if confirmed
+
+Source: `01-SECURITY.md` (Phase 1 audit, 12 open threats, 6 high).
+
 ## Requirements
 
 ### Validated
@@ -25,7 +42,7 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 - ✓ Ward boundary data for Bengaluru imported into PostGIS (369 wards) — Phase 1
 - ✓ Reports automatically assigned to correct ward via ST_Within query — Phase 1 (WARD-01)
 - ✓ Organizations table with self-referential hierarchy (GBA → corporation → ward office) — Phase 1 (WARD-02)
-- ✓ Admin org assignment controls report visibility via recursive CTE — Phase 1 + Phase 04.1 (WARD-03)
+- ✓ Admin org assignment controls report visibility via recursive CTE — Phase 1 + Phase 04.1 (WARD-03) — ⚠ not holding: see Phase 1 security audit, reopened in v1.2
 
 **Phase 2 — Anti-Abuse & Data Quality (2026-03-13 / gap closure 2026-05-20):**
 - ✓ Super-admin protection (deactivation guard, is_super_admin flag) — Phase 2
@@ -171,7 +188,7 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 
 ### Active
 
-(None committed — define with `/gsd-new-milestone`.)
+v1.2 Org Scoping Security — see Current Milestone above; detail in `.planning/REQUIREMENTS.md`.
 
 #### Future — Notifications
 - [ ] Weekly email digest to GBA admins: new report count in their ward/corporation
@@ -237,6 +254,8 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 | Coming-soon page on production before public launch | Secure the domain and Instagram CTA while GBA engagement continues | ✓ Good |
 | Bake EXIF orientation into pixels before stripping EXIF | Privacy-preserving strip must not lose rotation | ✓ Good — unit-tested (TEST-01) |
 | Single `publicStatusMatches()` helper for status buckets | Eliminates count/render drift between public views | ✓ Good |
+| Accounts with no organisation get no access; only super-admins are global | Default-global silently unscoped new and orphaned accounts (T-01-09) | — Pending |
+| Scoped users reassign only within their own subtree | Org scope is an access-control boundary | — Pending |
 | Public `/api/wards/boundaries` with 24h nginx + Cloudflare caching | 369 polygons are static; avoids repeated heavy payloads | ✓ Good |
 
 ## Evolution
@@ -257,4 +276,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-24 after v1.1 milestone*
+*Last updated: 2026-12-25 after starting milestone v1.2*
