@@ -158,7 +158,7 @@ cd frontend
 npm audit --audit-level=critical
 ```
 
-The frontend audit threshold is set to `critical` rather than `high`. Several `high`-severity advisories affect the Next.js 14 release line and have no available fix within that line; the project is intentionally pinned to the latest 14.x patch. The audit still catches any newly introduced critical-severity issues. If you add a new dependency that introduces a `critical` advisory, you must resolve it before the PR can be merged.
+The frontend audit threshold is set to `critical` rather than `high`. `high`-severity advisories remain in transitive dependencies that need a major upgrade: the `postcss` copy bundled inside `next` (Next.js 16) and `parse5` under `jest-environment-jsdom` (Jest 30, test-only). The audit still catches any newly introduced critical-severity issues. If you add a new dependency that introduces a `critical` advisory, you must resolve it before the PR can be merged.
 
 ---
 

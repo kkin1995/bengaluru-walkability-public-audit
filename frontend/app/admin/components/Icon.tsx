@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactElement } from "react";
+import type { CSSProperties, ReactElement, JSX } from "react";
 
 export type IconName =
   | "menu" | "close" | "search" | "filter" | "chevron_right" | "chevron_down"

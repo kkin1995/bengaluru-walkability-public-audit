@@ -1,6 +1,6 @@
 "use client";
 
-import type { ButtonHTMLAttributes, CSSProperties } from "react";
+import type { ButtonHTMLAttributes, CSSProperties, JSX } from "react";
 import { Icon } from "./Icon";
 import type { IconName } from "./Icon";
 

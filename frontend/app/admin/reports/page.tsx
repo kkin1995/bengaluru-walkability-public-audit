@@ -24,8 +24,8 @@ import { Pill } from "../components/Pill";
 import { ThemeToggleButton } from "../components/ThemeToggleButton";
 
 type PageProps = {
-  params?: Record<string, string | string[]>;
-  searchParams?: Record<string, string | string[] | undefined>;
+  params?: Promise<Record<string, string | string[]>>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
 // ─── Searchable Ward Popover ──────────────────────────────────────────────────

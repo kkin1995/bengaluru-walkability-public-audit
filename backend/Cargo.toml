@@ -10,9 +10,10 @@ path = "src/main.rs"
 [dependencies]
 axum = { version = "0.7", features = ["multipart"] }
 tokio = { version = "1", features = ["full"] }
-sqlx = { version = "0.7", features = [
+sqlx = { version = "0.9.1", features = [
   "postgres",
-  "runtime-tokio-rustls",
+  "runtime-tokio",
+  "tls-rustls-ring-webpki",
   "uuid",
   "chrono",
 ] }
@@ -31,7 +32,8 @@ tokio-stream = "0.1"
 futures = "0.3"
 bytes = "1"
 jsonwebtoken = "9"
-argon2 = "0.5"
+# "std" enables `password_hash::rand_core::OsRng`.
+argon2 = { version = "0.5", features = ["std"] }
 axum-extra = { version = "0.9", features = ["cookie"] }
 # `time` is a transitive dep of `cookie` 0.18; declare it directly so we can
 # use `time::Duration` for Cookie::set_max_age without relying on a re-export

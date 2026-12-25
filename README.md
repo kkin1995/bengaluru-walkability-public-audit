@@ -58,10 +58,10 @@ A citizen-driven PWA for reporting and mapping pedestrian infrastructure issues 
 |-------|-----------|
 | Backend API | [Rust](https://www.rust-lang.org/) + [Axum 0.7](https://github.com/tokio-rs/axum) |
 | Database | [PostgreSQL 16](https://www.postgresql.org/) + [PostGIS 3.4](https://postgis.net/) |
-| ORM / queries | [SQLx 0.7](https://github.com/launchbadge/sqlx) (async, runtime query API) |
-| Frontend | [Next.js 14](https://nextjs.org/) (App Router, TypeScript) |
+| ORM / queries | [SQLx 0.9](https://github.com/launchbadge/sqlx) (async, runtime query API) |
+| Frontend | [Next.js 15](https://nextjs.org/) (App Router, TypeScript) |
 | Styling | [Tailwind CSS v3](https://tailwindcss.com/) |
-| Maps | [Leaflet 1.9](https://leafletjs.com/) + [react-leaflet 4](https://react-leaflet.js.org/) |
+| Maps | [Leaflet 1.9](https://leafletjs.com/) + [react-leaflet 5](https://react-leaflet.js.org/) |
 | EXIF | [exifr](https://github.com/MikeKovarik/exifr) (browser-side) |
 | EXIF stripping | [img-parts](https://github.com/paolobertani/img-parts) (server-side) |
 | Reverse proxy | [nginx](https://nginx.org/) |
@@ -109,7 +109,7 @@ A citizen-driven PWA for reporting and mapping pedestrian infrastructure issues 
 ### Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) ≥ 24 and Docker Compose v2
-- (Manual mode only) Rust ≥ 1.78, Node.js ≥ 20, a local PostgreSQL instance with PostGIS
+- (Manual mode only) Rust ≥ 1.94, Node.js ≥ 20, a local PostgreSQL instance with PostGIS
 
 ### Option A: Docker Compose (recommended)
 

@@ -136,10 +136,11 @@ describe("PublicReportPage — full report rendering", () => {
     // The raw image_url "http://test-api/uploads/test.jpg" contains an internal Docker hostname.
     // The implementation splits on "/uploads/" and builds: "" + "/uploads/" + "test.jpg" = "/uploads/test.jpg"
     mockFetchOk(makeFullReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
-    const imgs = screen.getAllByRole("img", { hidden: true });
+    // The hero image has alt="", so its ARIA role is "presentation".
+    const imgs = screen.getAllByRole("presentation", { hidden: true });
     // The hero image must be the one with the public URL, not the raw internal image_url
     const heroImg = imgs[0];
     // FIX-01: URL uses the extracted filename, not the raw internal image_url
@@ -153,10 +154,11 @@ describe("PublicReportPage — full report rendering", () => {
     // After FIX-01 the img src must never equal the raw image_url.
     const internalImageUrl = "http://backend:3001/uploads/some-file.jpg";
     mockFetchOk(makeFullReport({ image_url: internalImageUrl }));
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
-    const imgs = screen.getAllByRole("img", { hidden: true });
+    // The hero image has alt="", so its ARIA role is "presentation".
+    const imgs = screen.getAllByRole("presentation", { hidden: true });
     const heroImg = imgs[0];
     // Must NOT be the raw internal URL
     expect(heroImg.getAttribute("src")).not.toBe(internalImageUrl);
@@ -166,7 +168,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders the report status chip with public label (In progress)", async () => {
     mockFetchOk(makeFullReport({ status: "in_progress" }));
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     // Multiple "In progress" elements appear (status chip + timeline entry) — check at least one
@@ -175,7 +177,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders the report status chip for open status (Open)", async () => {
     mockFetchOk(makeFullReport({ status: "open" }));
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.getAllByText(/Open/i).length).toBeGreaterThan(0);
@@ -183,7 +185,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders the status history timeline entries", async () => {
     mockFetchOk(makeFullReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     // Status history section should be present
@@ -194,7 +196,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders the GBA Responsibility Hierarchy section with ward data", async () => {
     mockFetchOk(makeFullReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.getByText(/GBA Responsibility Hierarchy/i)).toBeInTheDocument();
@@ -206,7 +208,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders the elected chain with MLA and MP names", async () => {
     mockFetchOk(makeFullReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.getByText(/Rizwan Arshad/i)).toBeInTheDocument();
@@ -216,7 +218,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders the constituency disclaimer footnote", async () => {
     mockFetchOk(makeFullReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(
@@ -226,7 +228,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders a back-to-map link", async () => {
     mockFetchOk(makeFullReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.getByText(/Back to map/i)).toBeInTheDocument();
@@ -234,7 +236,7 @@ describe("PublicReportPage — full report rendering", () => {
 
   it("renders the Map pill header link", async () => {
     mockFetchOk(makeFullReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     // "← Map" pill in floating header
@@ -247,7 +249,7 @@ describe("PublicReportPage — full report rendering", () => {
       resolution_notes: "Admin internal fix note",
     });
     mockFetchOk(reportWithNotes);
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.queryByText(/Admin internal fix note/i)).not.toBeInTheDocument();
@@ -260,7 +262,7 @@ describe("PublicReportPage — full report rendering", () => {
       ],
     });
     mockFetchOk(reportWithLeakedHistory);
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.queryByText(/admin@nammadaari.com/i)).not.toBeInTheDocument();
@@ -270,7 +272,7 @@ describe("PublicReportPage — full report rendering", () => {
 describe("PublicReportPage — Resolution section (conditional)", () => {
   it("renders Resolution section ONLY when status is resolved", async () => {
     mockFetchOk(makeResolvedReport());
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.getByText(/RESOLUTION/i)).toBeInTheDocument();
@@ -278,7 +280,7 @@ describe("PublicReportPage — Resolution section (conditional)", () => {
 
   it("does NOT render Resolution section when status is open", async () => {
     mockFetchOk(makeFullReport({ status: "open" }));
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.queryByText(/RESOLUTION/i)).not.toBeInTheDocument();
@@ -286,7 +288,7 @@ describe("PublicReportPage — Resolution section (conditional)", () => {
 
   it("does NOT render Resolution section when status is in_progress", async () => {
     mockFetchOk(makeFullReport({ status: "in_progress" }));
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.queryByText(/RESOLUTION/i)).not.toBeInTheDocument();
@@ -298,7 +300,7 @@ describe("PublicReportPage — Resolution section (conditional)", () => {
       resolution_photo_url: "http://test-api/uploads/after-closed.jpg",
       history: [{ status: "closed", changed_at: "2026-03-22T14:00:00Z" }],
     }));
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.getByText(/RESOLUTION/i)).toBeInTheDocument();
@@ -308,7 +310,7 @@ describe("PublicReportPage — Resolution section (conditional)", () => {
 describe("PublicReportPage — null/missing ward_hierarchy", () => {
   it("shows fallback muted card when ward_hierarchy is null", async () => {
     mockFetchOk(makeFullReport({ ward_hierarchy: null }));
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(
@@ -333,7 +335,7 @@ describe("PublicReportPage — null/missing ward_hierarchy", () => {
         },
       })
     );
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(
@@ -348,7 +350,7 @@ describe("PublicReportPage — error handling", () => {
     mockFetch404();
 
     await expect(
-      PublicReportPage({ params: { id: "nonexistent-id" } })
+      PublicReportPage({ params: Promise.resolve({ id: "nonexistent-id" }) })
     ).rejects.toThrow("NEXT_NOT_FOUND");
 
     expect(notFound).toHaveBeenCalledTimes(1);
@@ -356,7 +358,7 @@ describe("PublicReportPage — error handling", () => {
 
   it("renders error fallback when API returns 500", async () => {
     mockFetch500();
-    const jsx = await PublicReportPage({ params: { id: "test-report-abc" } });
+    const jsx = await PublicReportPage({ params: Promise.resolve({ id: "test-report-abc" }) });
     render(jsx);
 
     expect(screen.getByText(/Failed to load report/i)).toBeInTheDocument();
@@ -366,7 +368,7 @@ describe("PublicReportPage — error handling", () => {
     mockFetchOk(makeFullReport());
     const fetchSpy = jest.spyOn(global, "fetch");
     // fetchSpy already set up by mockFetchOk — check the call after rendering
-    await PublicReportPage({ params: { id: "specific-report-id-123" } });
+    await PublicReportPage({ params: Promise.resolve({ id: "specific-report-id-123" }) });
 
     expect(fetchSpy).toHaveBeenCalledWith(
       "http://test-api/api/reports/specific-report-id-123",

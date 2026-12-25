@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 import { Pill } from "./Pill";
 
 export interface ConfidencePillProps {

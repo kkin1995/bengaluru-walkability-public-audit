@@ -24,8 +24,8 @@ function resolveOrgName(orgId: string | null | undefined, orgs: Organization[]):
 }
 
 type PageProps = {
-  params?: Record<string, string | string[]>;
-  searchParams?: Record<string, string | string[] | undefined>;
+  params?: Promise<Record<string, string | string[]>>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export default function UsersPage(props: PageProps) {
