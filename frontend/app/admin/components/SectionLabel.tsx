@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, JSX } from "react";
 
 export interface SectionLabelProps {
   children: ReactNode;

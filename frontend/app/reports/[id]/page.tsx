@@ -4,7 +4,7 @@
  * Requirements: MAP-03 / D-26 / D-27 / D-28 / D-29
  * Privacy: T-03-04-01 — admin-only fields (notes, submitter PII) NEVER read or rendered
  *
- * This is a Next.js 14 App Router server component (no "use client").
+ * This is a Next.js 15 App Router server component (no "use client").
  * Data is fetched server-side via INTERNAL_API_URL per RESEARCH.md Open Question 4.
  */
 
@@ -372,9 +372,10 @@ function TimelineEntry({
 export default async function PublicReportPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const res = await fetch(`${INTERNAL_API_URL}/api/reports/${params.id}`, {
+  const { id } = await params;
+  const res = await fetch(`${INTERNAL_API_URL}/api/reports/${id}`, {
     cache: "no-store",
   });
 

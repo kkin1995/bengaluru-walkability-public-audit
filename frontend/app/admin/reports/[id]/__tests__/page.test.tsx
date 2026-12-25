@@ -14,7 +14,7 @@
  */
 
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 
 // ─── Module mocks ─────────────────────────────────────────────────────────────
 
@@ -73,6 +73,15 @@ const FULL_REPORT = {
   assigned_org_id: null,
 };
 
+// ─── Render helper ────────────────────────────────────────────────────────────
+
+// Next 15 passes `params` as a promise; the async act lets `use` resolve it.
+async function renderPage() {
+  await act(async () => {
+    render(<ReportDetailPage params={Promise.resolve({ id: "test-report-id" })} />);
+  });
+}
+
 // ─── Tests ────────────────────────────────────────────────────────────────────
 
 describe("ReportDetailPage: data fetching", () => {
@@ -88,7 +97,7 @@ describe("ReportDetailPage: data fetching", () => {
   it("calls getAdminReport with the route param id on mount", async () => {
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(FULL_REPORT);
 
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
 
     await screen.findByTestId("report-detail");
     expect(adminApiModule.getAdminReport).toHaveBeenCalledWith("test-report-id");
@@ -101,7 +110,7 @@ describe("ReportDetailPage: data fetching", () => {
     });
     (adminApiModule.getAdminReport as jest.Mock).mockReturnValue(pendingPromise);
 
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
 
     expect(screen.getByTestId("report-detail-loading")).toBeInTheDocument();
 
@@ -115,7 +124,7 @@ describe("ReportDetailPage: data fetching", () => {
       new Error("HTTP 404")
     );
 
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
 
     await screen.findByTestId("report-detail-error");
     expect(screen.getByTestId("report-detail-error")).toBeInTheDocument();
@@ -134,26 +143,26 @@ describe("ReportDetailPage: content rendering", () => {
   });
 
   it("renders data-testid='report-detail' on the root element", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByTestId("report-detail")).toBeInTheDocument();
   });
 
   it("renders the report photo as an <img> with src matching image_url", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     const img = screen.getByRole("img");
     expect(img).toHaveAttribute("src", FULL_REPORT.image_url);
   });
 
   it("renders the category text", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByText("broken_footpath")).toBeInTheDocument();
   });
 
   it("renders the description text when present", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(
       screen.getByText("Large crack in the footpath near bus stop")
@@ -166,13 +175,13 @@ describe("ReportDetailPage: content rendering", () => {
       reportWithNoDesc
     );
 
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByText("No description")).toBeInTheDocument();
   });
 
   it("renders the ward_name when present", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByText("Ward 27")).toBeInTheDocument();
   });
@@ -183,7 +192,7 @@ describe("ReportDetailPage: content rendering", () => {
       reportWithNoWard
     );
 
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     // "—" appears at least once (ward cell)
     const dashes = screen.getAllByText("—");
@@ -191,13 +200,13 @@ describe("ReportDetailPage: content rendering", () => {
   });
 
   it("renders StatusBadge (data-testid='status-badge') with the report status", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByTestId("status-badge")).toBeInTheDocument();
   });
 
   it("renders the created_at date formatted via toLocaleDateString()", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     const expectedDate = new Date(FULL_REPORT.created_at).toLocaleDateString();
     expect(screen.getByText(expectedDate)).toBeInTheDocument();
@@ -240,19 +249,19 @@ describe("Phase 3.1 / F-07 — Layout: identity strip and action rail", () => {
   });
 
   it("renders StatusBadge (data-testid=status-badge) somewhere in the page", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByTestId("status-badge")).toBeInTheDocument();
   });
 
   it("renders the ward_name telemetry text", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByText("Ward 27")).toBeInTheDocument();
   });
 
   it("renders the CATEGORY telemetry value with raw category slug", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByText("broken_footpath")).toBeInTheDocument();
   });
@@ -272,7 +281,7 @@ describe("Phase 3.1 / ISSUE-06 — Status timeline dot uses Phase 3 enum tokens"
   });
 
   it("status dot does NOT reference legacy --status-submitted or --status-review tokens", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     // Find the timeline dot by its data-status-token attribute (JSDOM drops background: var() from style)
     const timelineDot = document.querySelector('[data-status-token]') as HTMLElement | null;
@@ -282,7 +291,7 @@ describe("Phase 3.1 / ISSUE-06 — Status timeline dot uses Phase 3 enum tokens"
   });
 
   it("status dot uses --status-open token when report.status is 'open'", async () => {
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     // Find the timeline dot by its data-status-token attribute (JSDOM drops background: var() from style)
     const timelineDot = document.querySelector('[data-status-token]') as HTMLElement | null;
@@ -331,7 +340,7 @@ describe("Phase 03.2 / BUG-03.1-C — Status history renders real audit entries"
 
   it("renders 2 timeline entries when status_history has 2 items", async () => {
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(STATUS_HISTORY_REPORT);
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     // Each entry renders with a data-status-token dot
     const dots = document.querySelectorAll('[data-status-token]');
@@ -340,21 +349,21 @@ describe("Phase 03.2 / BUG-03.1-C — Status history renders real audit entries"
 
   it("renders the changer name 'Priya Rao' from changed_by_name", async () => {
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(STATUS_HISTORY_REPORT);
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.getByText(/Priya Rao/)).toBeInTheDocument();
   });
 
   it("does NOT render the literal 'SYSTEM' anywhere in the timeline", async () => {
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(STATUS_HISTORY_REPORT);
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.queryByText(/SYSTEM/)).not.toBeInTheDocument();
   });
 
   it("renders '—' attribution when changed_by_name is null (not 'SYSTEM')", async () => {
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(STATUS_HISTORY_REPORT);
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     // The entry with null changed_by_name should show "—"
     const dashAttribution = screen.getAllByText(/· BY · —/);
@@ -363,7 +372,7 @@ describe("Phase 03.2 / BUG-03.1-C — Status history renders real audit entries"
 
   it("formatted changed_at date is not 'Invalid Date'", async () => {
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(STATUS_HISTORY_REPORT);
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     expect(screen.queryByText(/Invalid Date/)).not.toBeInTheDocument();
   });
@@ -371,7 +380,7 @@ describe("Phase 03.2 / BUG-03.1-C — Status history renders real audit entries"
   it("fallback renders single entry with '—' attribution when status_history is empty", async () => {
     const reportWithEmptyHistory = { ...STATUS_HISTORY_REPORT, status_history: [] };
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(reportWithEmptyHistory);
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     // Only one dot in the fallback
     const dots = document.querySelectorAll('[data-status-token]');
@@ -384,7 +393,7 @@ describe("Phase 03.2 / BUG-03.1-C — Status history renders real audit entries"
   it("fallback renders single entry when status_history is undefined", async () => {
     const reportWithNoHistory = { ...STATUS_HISTORY_REPORT, status_history: undefined };
     (adminApiModule.getAdminReport as jest.Mock).mockResolvedValue(reportWithNoHistory);
-    render(<ReportDetailPage params={{ id: "test-report-id" }} />);
+    await renderPage();
     await screen.findByTestId("report-detail");
     const dots = document.querySelectorAll('[data-status-token]');
     expect(dots.length).toBe(1);
