@@ -64,8 +64,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Rust (stable) with clippy
-        uses: dtolnay/rust-toolchain@stable
+      # Pinned to the version in backend/Dockerfile: sqlx 0.7.4 does not compile
+      # on newer stable releases. Bump both together.
+      - name: Install Rust 1.88 with clippy
+        uses: dtolnay/rust-toolchain@1.88.0
         with:
           components: clippy
 
@@ -76,14 +78,19 @@ jobs:
 
       - name: Clippy (deny warnings)
         working-directory: backend
-        run: cargo clippy -- -D warnings
+        # uninlined_format_args is style-only; it warns by default in 1.88 but not
+        # in later releases.
+        run: cargo clippy -- -D warnings -A clippy::uninlined_format_args
 
       - name: Unit tests
         working-directory: backend
         run: cargo test
 
       - name: Install cargo-audit
-        run: cargo install cargo-audit --locked
+        # cargo-audit itself needs a newer compiler than the project pin.
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable install cargo-audit --locked
 
       - name: Dependency audit (cargo audit)
         working-directory: backend
