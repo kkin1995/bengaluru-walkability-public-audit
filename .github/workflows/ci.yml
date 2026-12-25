@@ -64,10 +64,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Pinned to the version in backend/Dockerfile: sqlx 0.7.4 does not compile
-      # on newer stable releases. Bump both together.
-      - name: Install Rust 1.88 with clippy
-        uses: dtolnay/rust-toolchain@1.88.0
+      # Pinned to the version in backend/Dockerfile (sqlx 0.9 needs Rust 1.94 or
+      # newer). Bump both together.
+      - name: Install Rust 1.94.1 with clippy
+        uses: dtolnay/rust-toolchain@1.94.1
         with:
           components: clippy
 
@@ -78,8 +78,7 @@ jobs:
 
       - name: Clippy (deny warnings)
         working-directory: backend
-        # uninlined_format_args is style-only; it warns by default in 1.88 but not
-        # in later releases.
+        # uninlined_format_args is style-only and stays allowed.
         run: cargo clippy -- -D warnings -A clippy::uninlined_format_args
 
       - name: Unit tests

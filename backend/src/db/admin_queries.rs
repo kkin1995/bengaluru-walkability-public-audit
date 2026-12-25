@@ -87,7 +87,8 @@ pub async fn get_admin_user_by_email(
         "SELECT {} FROM admin_users WHERE email = $1",
         ADMIN_USER_COLS
     );
-    let row = sqlx::query_as::<_, AdminUserRow>(&sql)
+    // AssertSqlSafe: built only from the ADMIN_USER_COLS const; values are bound.
+    let row = sqlx::query_as::<_, AdminUserRow>(sqlx::AssertSqlSafe(sql))
         .bind(email)
         .fetch_optional(pool)
         .await?;
@@ -110,7 +111,8 @@ pub async fn list_admin_users(pool: &PgPool) -> Result<Vec<AdminUser>, AppError>
         "SELECT {} FROM admin_users ORDER BY created_at ASC",
         ADMIN_USER_COLS
     );
-    let rows = sqlx::query_as::<_, AdminUserRow>(&sql)
+    // AssertSqlSafe: built only from the ADMIN_USER_COLS const; values are bound.
+    let rows = sqlx::query_as::<_, AdminUserRow>(sqlx::AssertSqlSafe(sql))
         .fetch_all(pool)
         .await?;
 
@@ -135,7 +137,8 @@ pub async fn create_admin_user(
         ADMIN_USER_COLS
     );
 
-    let row = sqlx::query_as::<_, AdminUserRow>(&sql)
+    // AssertSqlSafe: built only from the ADMIN_USER_COLS const; values are bound.
+    let row = sqlx::query_as::<_, AdminUserRow>(sqlx::AssertSqlSafe(sql))
         .bind(email)
         .bind(password_hash)
         .bind(role)
@@ -314,7 +317,8 @@ pub async fn count_admin_reports(
         full_where
     );
 
-    let mut q = sqlx::query_scalar::<_, i64>(&sql);
+    // AssertSqlSafe: fixed fragments and `$n` placeholders only; filter values are bound.
+    let mut q = sqlx::query_scalar::<_, i64>(sqlx::AssertSqlSafe(sql));
     if let Some(v) = category {
         q = q.bind(v);
     }
@@ -439,7 +443,8 @@ pub async fn list_admin_reports(
     );
 
     // Bind filter values in the same order as conditions were added.
-    let mut q = sqlx::query(&sql);
+    // AssertSqlSafe: fixed fragments, column consts and `$n` placeholders only; values are bound.
+    let mut q = sqlx::query(sqlx::AssertSqlSafe(sql));
     if let Some(v) = category {
         q = q.bind(v);
     }
@@ -1024,7 +1029,8 @@ pub async fn update_admin_profile(
          WHERE id = $1 RETURNING {}",
         ADMIN_USER_COLS
     );
-    let row = sqlx::query_as::<_, AdminUserRow>(&sql)
+    // AssertSqlSafe: built only from the ADMIN_USER_COLS const; values are bound.
+    let row = sqlx::query_as::<_, AdminUserRow>(sqlx::AssertSqlSafe(sql))
         .bind(user_id)
         .bind(display_name)
         .fetch_optional(pool)
@@ -1071,7 +1077,8 @@ pub async fn get_admin_user_by_id(
     user_id: Uuid,
 ) -> Result<Option<AdminUser>, AppError> {
     let sql = format!("SELECT {} FROM admin_users WHERE id = $1", ADMIN_USER_COLS);
-    let row = sqlx::query_as::<_, AdminUserRow>(&sql)
+    // AssertSqlSafe: built only from the ADMIN_USER_COLS const; values are bound.
+    let row = sqlx::query_as::<_, AdminUserRow>(sqlx::AssertSqlSafe(sql))
         .bind(user_id)
         .fetch_optional(pool)
         .await?;
