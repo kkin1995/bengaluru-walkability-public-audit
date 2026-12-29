@@ -103,10 +103,7 @@ None.
 
 ### Blockers/Concerns
 
-- [Phase 8]: Duplicate photo returns a fake success with a nil report ID; conflicts with RPT-03 (success screen shows ID and link)
 - [Phase 9]: Public status rule is open for admin `closed`, Partially fixed, and admin resolution after a follow-up
-- [Phase 9]: Stats page and public GeoJSON read admin status only, so their resolved counts can differ from home; no requirement covers this
-- [Phase 11]: Ward-level AE names have no source date (ACC-02 asks for one); flag-a-wrong-name has no review destination; Lighting reports have no requirement to name the electrical wing
 - [Phase 11]: Research data is git-ignored; the officials import file needs a tracked location
 
 ## Deferred Items
