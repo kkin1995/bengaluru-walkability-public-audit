@@ -180,3 +180,7 @@ Before every commit, show:
 5. Test results — exact command, exit code, pass/fail count
 
 Never claim "tests passed" if test output was truncated or if the test runner reported "No tests found".
+
+## Citizen UI design baseline
+
+All citizen-facing UI follows `.claude/skills/sketch-findings-namma-daari/SKILL.md`. Read it before any UI spec or frontend change. Admin screens are not covered.
