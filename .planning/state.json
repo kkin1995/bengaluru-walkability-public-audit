@@ -1,12 +1,38 @@
 {
   "contract": "1.0.0",
   "flavor": "core",
-  "milestone": "v1.2",
-  "phases": [],
+  "milestone": "v1.2 — Org Scoping Security",
+  "phases": [
+    {
+      "number": "8",
+      "name": "Organisation-Scoped Report Views",
+      "status": "pending"
+    },
+    {
+      "number": "9",
+      "name": "Protected Report Changes",
+      "status": "pending"
+    },
+    {
+      "number": "10",
+      "name": "Organisation Assignment and Account Controls",
+      "status": "pending"
+    },
+    {
+      "number": "11",
+      "name": "No Access Without an Organisation",
+      "status": "pending"
+    },
+    {
+      "number": "12",
+      "name": "Public Endpoint and Admin Page Hardening",
+      "status": "pending"
+    }
+  ],
   "next": {
-    "command": "/gsd-discuss-phase",
-    "label": "Discuss the first phase",
-    "reason": "Project initialized — plan your first phase"
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step (plan phase 8)",
+    "reason": "Phase 1 of 6 — needs a plan"
   },
-  "updated_at": "2026-12-24T18:44:05.515Z"
+  "updated_at": "2026-12-24T19:03:44.517Z"
 }

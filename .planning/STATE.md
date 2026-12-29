@@ -2,11 +2,16 @@
 gsd_state_version: "1.0"
 milestone: v1.2
 milestone_name: Org Scoping Security
+current_phase: 8
+current_phase_name: Organisation-Scoped Report Views
 status: planning
-last_updated: "2026-12-24T18:48:30.000Z"
+stopped_at: v1.2 roadmap written, awaiting approval (not committed)
+last_updated: "2026-12-24T19:03:44.683Z"
 last_activity: 2026-12-25
+last_activity_desc: v1.2 roadmap created (Phases 8-12, 17/17 requirements mapped)
+state_head: 546d9f4c8fe5dd0caf4447ad38e424bad357b601
 progress:
-  total_phases: 5
+  total_phases: 6
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -67,6 +72,10 @@ None.
 - [Phase 8] The real-database test harness needs PostGIS in CI; the backend CI job runs `cargo test` with no database service.
 - [Phase 11] Confirm an active super-admin exists in staging and production before deploy. Unknown: the audit ran no database, and migration 003 did not backfill the flag.
 - [Phase 11] The single staging to main merge delivers assignment and lockout together unless Phase 10 is merged first.
+
+### Roadmap Evolution
+
+- Phase 8.1 inserted after Phase 8: Close v1.1 audit gaps (URGENT)
 
 ## Deferred Items
 

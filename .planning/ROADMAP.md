@@ -52,6 +52,7 @@ Total: 3 phases, 22/22 plans — **23/23 v1.1 requirements satisfied**
 **Milestone Goal:** Organisation scoping is a real access-control boundary. A user sees and changes only the reports of their own organisation and those under it ("in scope"), and only super-admins are global.
 
 - [ ] **Phase 8: Organisation-Scoped Report Views** - Every list, export and count built from report data shows a scoped user only their own organisation's reports
+- [ ] **Phase 08.1: Close v1.1 audit gaps**
 - [ ] **Phase 9: Protected Report Changes** - Report changes are refused outside the user's organisation and cannot be forged by another website
 - [ ] **Phase 10: Organisation Assignment and Account Controls** - Admins see and set organisations within their own reach, every change is recorded, unassigned accounts can be cleared
 - [ ] **Phase 11: No Access Without an Organisation** - Accounts with no organisation and deactivated accounts reach nothing
@@ -79,6 +80,16 @@ Total: 3 phases, 22/22 plans — **23/23 v1.1 requirements satisfied**
   5. Dashboard stats, the intake chart, analytics and ward boundary counts shown to a scoped user total only in-scope reports
 **Plans**: TBD
 **UI hint**: yes
+
+### Phase 08.1: Close v1.1 audit gaps (INSERTED)
+
+**Goal:** [Urgent work - to be planned]
+**Requirements**: TBD
+**Depends on:** Phase 8
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 08.1 to break down)
 
 ### Phase 9: Protected Report Changes
 **Goal**: A report changes only when the person behind the request is allowed to change it. Scoped users act only on in-scope reports and reassign only within their own subtree, and other websites cannot act on their behalf. With reads and writes both scoped, cross-organisation refusals are proven end to end by automated tests.
@@ -127,11 +138,12 @@ Total: 3 phases, 22/22 plans — **23/23 v1.1 requirements satisfied**
 
 ## Progress
 
-**Execution Order:** 8, 9, 10, 11, 12 (Phase 12 has no dependency and may run earlier)
+**Execution Order:** 8, 8.1, 9, 10, 11, 12 (Phase 12 has no dependency and may run earlier)
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 8. Organisation-Scoped Report Views | v1.2 | 0/TBD | Not started | - |
+| 08.1. Close v1.1 audit gaps (INSERTED) | v1.2 | 0/TBD | Not started | - |
 | 9. Protected Report Changes | v1.2 | 0/TBD | Not started | - |
 | 10. Organisation Assignment and Account Controls | v1.2 | 0/TBD | Not started | - |
 | 11. No Access Without an Organisation | v1.2 | 0/TBD | Not started | - |
