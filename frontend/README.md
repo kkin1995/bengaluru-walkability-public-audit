@@ -1,7 +1,7 @@
 <!-- generated-by: gsd-doc-writer -->
 # bengaluru-walkability-frontend
 
-Next.js 14 (App Router) PWA and admin dashboard for the Bengaluru Walkability Public Audit. Citizens use this interface to photograph and geolocate subpar pedestrian infrastructure; admins manage submitted reports through a separate protected section.
+Next.js 15 (App Router) PWA and admin dashboard for the Bengaluru Walkability Public Audit. Citizens use this interface to photograph and geolocate subpar pedestrian infrastructure; admins manage submitted reports through a separate protected section.
 
 Part of the [bengaluru-walkability-public-audit](../README.md) monorepo.
 

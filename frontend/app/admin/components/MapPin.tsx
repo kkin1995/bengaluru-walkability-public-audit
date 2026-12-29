@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, JSX } from "react";
 
 export interface MapPinProps {
   status: "submitted" | "under_review" | "resolved";

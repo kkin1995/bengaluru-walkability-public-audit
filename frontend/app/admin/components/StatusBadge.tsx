@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, JSX } from "react";
 
 // Phase 03 (D-03..D-05): status lifecycle expanded from 3 to 6 values.
 // Legacy values (submitted, under_review) kept in STATUS_MAP for backward compat with

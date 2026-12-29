@@ -46,13 +46,11 @@ jobs:
 
       - name: Dependency audit (npm audit)
         working-directory: frontend
-        # Audit level is "critical" rather than "high" because the remaining
-        # high-severity advisories (GHSA-9g9p, GHSA-h25m-26qc, GHSA-ggv3,
-        # GHSA-3x4c, GHSA-q4gf) all affect next 9.5.0–15.5.14 and have no
-        # fix available within the Next.js 14 release line.  We are pinned to
-        # the latest 14.x patch (14.2.35); upgrading to 15/16 is a separate
-        # major-version migration.  The audit still catches any newly introduced
-        # critical-severity issues.
+        # Audit level is "critical" rather than "high" because high-severity
+        # advisories remain in transitive dependencies that need a major
+        # upgrade: the postcss copy bundled inside next (next 16) and parse5
+        # under jest-environment-jsdom (jest 30, test-only).  The audit still
+        # catches any newly introduced critical-severity issues.
         run: npm audit --audit-level=critical
 
   backend-checks:
@@ -64,10 +62,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Pinned to the version in backend/Dockerfile: sqlx 0.7.4 does not compile
-      # on newer stable releases. Bump both together.
-      - name: Install Rust 1.88 with clippy
-        uses: dtolnay/rust-toolchain@1.88.0
+      # Pinned to the version in backend/Dockerfile (sqlx 0.9 needs Rust 1.94 or
+      # newer). Bump both together.
+      - name: Install Rust 1.94.1 with clippy
+        uses: dtolnay/rust-toolchain@1.94.1
         with:
           components: clippy
 
@@ -78,8 +76,7 @@ jobs:
 
       - name: Clippy (deny warnings)
         working-directory: backend
-        # uninlined_format_args is style-only; it warns by default in 1.88 but not
-        # in later releases.
+        # uninlined_format_args is style-only and stays allowed.
         run: cargo clippy -- -D warnings -A clippy::uninlined_format_args
 
       - name: Unit tests

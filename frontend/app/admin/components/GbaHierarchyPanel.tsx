@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, JSX } from "react";
 import { Card } from "./Card";
 import { SectionLabel } from "./SectionLabel";
 import type { WardHierarchy } from "../lib/adminApi";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, useRef, type CSSProperties, type JSX } from "react";
 import { Btn } from "./Btn";
 import { Card } from "./Card";
 import { SectionLabel } from "./SectionLabel";

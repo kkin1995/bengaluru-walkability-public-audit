@@ -3,7 +3,7 @@
 
 ## System Overview
 
-Bengaluru Walkability Public Audit is a civic-tech web application that lets citizens photograph and geolocate substandard pedestrian infrastructure in Bengaluru. The system follows a layered, containerised architecture: a Next.js 14 (App Router) frontend handles citizen-facing photo submission and an interactive map; a Rust/Axum REST API manages submission validation, EXIF stripping, image storage, and geospatial ward lookup via PostGIS; and nginx acts as the single public entry point, routing and rate-limiting all traffic before it reaches the backend or frontend containers. PostgreSQL 16 with PostGIS 3.4 provides persistent geospatial storage. All four services run under Docker Compose with explicit health-check gates so each upstream service is genuinely ready before the next one starts.
+Bengaluru Walkability Public Audit is a civic-tech web application that lets citizens photograph and geolocate substandard pedestrian infrastructure in Bengaluru. The system follows a layered, containerised architecture: a Next.js 15 (App Router) frontend handles citizen-facing photo submission and an interactive map; a Rust/Axum REST API manages submission validation, EXIF stripping, image storage, and geospatial ward lookup via PostGIS; and nginx acts as the single public entry point, routing and rate-limiting all traffic before it reaches the backend or frontend containers. PostgreSQL 16 with PostGIS 3.4 provides persistent geospatial storage. All four services run under Docker Compose with explicit health-check gates so each upstream service is genuinely ready before the next one starts.
 
 ## Component Diagram
 
@@ -11,7 +11,7 @@ Bengaluru Walkability Public Audit is a civic-tech web application that lets cit
 graph TD
     Browser["Browser / Mobile"]
     Nginx["nginx:alpine\n(port 80)\nReverse proxy + rate limiter"]
-    Frontend["frontend\nNext.js 14 App Router\n(port 3000)"]
+    Frontend["frontend\nNext.js 15 App Router\n(port 3000)"]
     Backend["backend\nRust / Axum\n(port 3001)"]
     DB["db\nPostgreSQL 16 + PostGIS 3.4"]
     Uploads["uploads volume\n(local filesystem)"]
@@ -109,7 +109,7 @@ bengaluru-walkability-public-audit/
 │       │                     aro_sub_division, assembly_constituency, parliamentary_constituency,
 │       │                     mla_name, mp_name) + 369-row backfill from gba_wards_2025.geojson
 │       └── 010_org_seed.sql  Idempotent seed: 1 GBA root + 5 corporation org rows
-├── frontend/                 Next.js 14 App Router — citizen UI and admin dashboard
+├── frontend/                 Next.js 15 App Router — citizen UI and admin dashboard
 │   └── app/
 │       ├── lib/              Centralised config, constants, translations, utilities
 │       ├── components/       Shared UI components (PhotoCapture, LocationMap, ReportsMap, SiteFooter, etc.)

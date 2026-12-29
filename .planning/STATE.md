@@ -1,12 +1,14 @@
 ---
-gsd_state_version: 1.0
+gsd_state_version: "1.0"
 milestone: v1.1
 milestone_name: Stabilise, Launch, and Triage
 current_phase: 07
 status: "Phase 07 shipped — PR #22 (updated)"
 stopped_at: Phase 07 UAT complete — all 4 re-verify2 tests pass, milestone v1.1 complete
-last_updated: "2026-06-24T13:40:13.699Z"
-last_activity: 2026-06-24
+last_updated: "2026-12-25T05:00:54.398Z"
+last_activity: 2026-12-25
+last_activity_desc: "Completed quick task 261225-duf: dependency security upgrade (PR #24)"
+state_head: d53cb2f5b89cedfc0ca0a4ca1e55f7302c4befd9
 progress:
   total_phases: 21
   completed_phases: 21
@@ -29,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-06-05 after v1.1 roadmap created)
 
 Phase: 07
 Status: Phase 07 shipped — PR #22 (updated)
-Last activity: 2026-06-24
+Last activity: 2026-12-25 - Completed quick task 261225-duf: dependency security upgrade (PR #24)
 
 Progress: [██████████] 100%
 
@@ -99,6 +101,12 @@ None.
 ### Blockers/Concerns
 
 - [Phase 5]: 13 bugs confirmed on iPhone iOS 26.5 (staging.nammadaari.com); some (FIX-04, FIX-05 — Leaflet iOS Safari) may require CSP or tile-provider changes; verify environment parity before fixing
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 261225-duf | Upgrade vulnerable dependencies so CI passes on staging (PR #24) | 2026-12-25 | d53cb2f | [261225-duf-upgrade-vulnerable-dependencies-for-stag](./quick/261225-duf-upgrade-vulnerable-dependencies-for-stag/) |
 
 ## Deferred Items
 

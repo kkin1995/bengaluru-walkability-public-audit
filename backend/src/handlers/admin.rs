@@ -927,7 +927,8 @@ submitter_contact,resolved_at,resolution_notes\n";
         let sql = crate::db::admin_queries::build_csv_export_sql(&where_clause);
 
         // 3. Build query and bind filter values in param order
-        let mut q = sqlx::query(&sql);
+        // AssertSqlSafe: const base plus `$n` placeholders only; filter values are bound.
+        let mut q = sqlx::query(sqlx::AssertSqlSafe(sql));
         if let Some(ref v) = category {
             q = q.bind(v.as_str());
         }
@@ -1083,7 +1084,8 @@ pub async fn admin_export_geojson(
         // The where_clause contains only "$N" placeholders — never raw user values.
         let sql = crate::db::admin_queries::build_geojson_export_sql(&where_clause);
 
-        let mut q = sqlx::query(&sql);
+        // AssertSqlSafe: const base plus `$n` placeholders only; filter values are bound.
+        let mut q = sqlx::query(sqlx::AssertSqlSafe(sql));
         if let Some(ref v) = category {
             q = q.bind(v.as_str());
         }
