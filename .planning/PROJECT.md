@@ -155,6 +155,10 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 
 (Defined by the next milestone)
 
+#### Future — Notifications
+- [ ] Weekly email digest to GBA admins: new report count in their ward/corporation
+- [ ] Reporter email notification when report status changes
+
 ### Out of Scope
 
 - PWN algorithm — future milestone after minimum 6–12 months of real report data
