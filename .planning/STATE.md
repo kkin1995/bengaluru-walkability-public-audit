@@ -103,7 +103,6 @@ None.
 
 ### Blockers/Concerns
 
-- [Phase 9]: Public status rule is open for admin `closed`, Partially fixed, and admin resolution after a follow-up
 - [Phase 11]: Research data is git-ignored; the officials import file needs a tracked location
 
 ## Deferred Items
