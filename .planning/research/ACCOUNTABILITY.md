@@ -291,3 +291,17 @@ In `.planning/research/data/` (git-ignored by a local `.gitignore`; treat conten
 | 4 | https://data.opencity.in/dataset/gba-wards-delimitation-2025 | mapping CSV and division details PDF | Cloudflare challenge |
 | 5 | https://data.opencity.in/dataset/2d80941e-7dbd-4956-bcf2-b299e8f0987b/resource/0b58bd23-4e2d-4063-9a7e-7285718e6a60/download/bengaluru-bbmp-officers-contact-numbers-by-ward-opencity.in.csv | old BBMP ward contacts | Cloudflare challenge; low value |
 | 6 | exact URL not found | DPAR KAS transfer notification of 28 Dec 2026; GBA circular of 13 Mar 2026 | not located |
+
+---
+
+## Update 2026-12-29: footpath chain names (browser pass)
+
+Source found after the report above: https://cityofficials.bengawalk.com (repo Vonter/city-officials, commit 4f4057c, data CC BY 4.0, live file identical to the repo). Contact-free extract: `data/cityofficials_gba_no_contacts.csv` (not in git). This supersedes the "0 coverage" rows above for ward AE and ARO.
+
+- Ward road AE (maintenance or infrastructure): 324 of 369 wards; 45 have none. No source or date; mapped from old BBMP wards, so treat as unverified.
+- Assistant Revenue Officer: 305 of 369 wards, same caveat.
+- AEE (150 subdivisions) and EE (50 divisions): no names found.
+- Chief Engineer, Joint and Deputy Commissioner (10 zones), Commissioner and Additional Commissioners (5 corporations): named, sourced to e-Aasthi.
+
+Checked in a browser with no AEE/EE names: GBA and Central Corporation home pages (no engineering directory), OpenCity dataset search, cityofficials live site. Road History (rh.bbmp.gov.in) needs a staff login.
+Not downloaded: BBMP "City Corp Contact Details.pdf" and "HODs Contact list_08-12-2025.pdf". Remaining route: RTI to each corporation for EE/AEE by division and sub-division and AE by ward.
