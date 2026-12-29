@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, type CSSProperties } from "react";
+import { useState, useEffect, type CSSProperties, type JSX } from "react";
 import { Btn } from "./Btn";
 import { Select } from "./Select";
 import { Card } from "./Card";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode, JSX } from "react";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   padded?: boolean;

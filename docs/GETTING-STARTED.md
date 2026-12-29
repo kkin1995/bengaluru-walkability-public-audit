@@ -21,9 +21,9 @@ No other runtimes are required — the database, backend, and frontend all run i
 | Tool | Minimum version | Notes |
 |------|----------------|-------|
 | [Docker](https://docs.docker.com/get-docker/) | 24.0 | Used to run the database container only |
-| [Rust](https://rustup.rs/) | 1.78 | Install via `rustup` |
+| [Rust](https://rustup.rs/) | 1.94 | Install via `rustup` |
 | [cargo-watch](https://github.com/watchexec/cargo-watch) | any | `cargo install cargo-watch` — enables hot-reload for the backend |
-| [Node.js](https://nodejs.org/) | 20 | LTS release; Next.js 14 requires Node >= 18 |
+| [Node.js](https://nodejs.org/) | 20 | LTS release; Next.js 15 requires Node ^18.18 or >= 20 |
 | npm | 10 | Bundled with Node.js 20 |
 
 ---

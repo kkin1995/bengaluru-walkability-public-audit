@@ -105,6 +105,12 @@ None.
 
 - [Phase 11]: Research data is git-ignored; the officials import file needs a tracked location
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 261225-duf | Upgrade vulnerable dependencies so CI passes on staging (PR #24) | 2026-12-25 | d53cb2f | [261225-duf-upgrade-vulnerable-dependencies-for-stag](./quick/261225-duf-upgrade-vulnerable-dependencies-for-stag/) |
+
 ## Deferred Items
 
 Items carried forward from v1.0 close (2026-06-01):

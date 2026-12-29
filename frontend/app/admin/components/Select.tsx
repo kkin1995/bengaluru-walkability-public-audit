@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, SelectHTMLAttributes } from "react";
+import type { CSSProperties, SelectHTMLAttributes, JSX } from "react";
 import { Icon } from "./Icon";
 import type { IconName } from "./Icon";
 

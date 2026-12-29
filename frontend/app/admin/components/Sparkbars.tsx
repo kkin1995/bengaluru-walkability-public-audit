@@ -1,5 +1,7 @@
 "use client";
 
+import type { JSX } from "react";
+
 export interface SparkbarsProps {
   values: number[];
   color?: string;

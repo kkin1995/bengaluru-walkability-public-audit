@@ -1,5 +1,7 @@
 "use client";
 
+import type { JSX } from "react";
+
 export type AvatarTone = "neutral" | "accent" | "ink";
 
 export interface AvatarProps {

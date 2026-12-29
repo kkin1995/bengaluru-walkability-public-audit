@@ -283,11 +283,11 @@ Runs on `ubuntu-latest` with Node 20 (cached via `frontend/package-lock.json`).
 | Test | `npm test -- --passWithNoTests --watchAll=false` |
 | Dependency audit | `npm audit --audit-level=critical` |
 
-The audit level is set to `critical` rather than `high` because remaining high-severity advisories in the Next.js 14 release line have no available fix within the 14.x pinned version.
+The audit level is set to `critical` rather than `high` because high-severity advisories remain in transitive dependencies that need a major upgrade: the `postcss` copy bundled inside `next` (Next.js 16) and `parse5` under `jest-environment-jsdom` (Jest 30, test-only).
 
 **`backend-checks` — Backend: clippy + test**
 
-Runs on `ubuntu-latest` with the stable Rust toolchain (Clippy component included, build artefacts cached via `Swatinem/rust-cache`).
+Runs on `ubuntu-latest` with Rust 1.94.1, matching `backend/Dockerfile` (Clippy component included, build artefacts cached via `Swatinem/rust-cache`).
 
 | Step | Command |
 |---|---|

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { use, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   getAdminReport,
@@ -153,8 +153,9 @@ function PhotoHero({ report, categoryLabel, showOverlays = false }: PhotoHeroPro
 export default function ReportDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = use(params);
   const router = useRouter();
   const [report, setReport] = useState<AdminReport | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -197,7 +198,7 @@ export default function ReportDetailPage({
     setError(null);
     setIs404(false);
 
-    getAdminReport(params.id)
+    getAdminReport(id)
       .then(setReport)
       .catch((err: Error) => {
         if (err.message?.includes("404") || err.message?.includes("HTTP 404")) {
@@ -207,7 +208,7 @@ export default function ReportDetailPage({
         }
       })
       .finally(() => setIsLoading(false));
-  }, [params.id]);
+  }, [id]);
 
   async function handleStatusMove(newStatus: string) {
     if (!report) return;
