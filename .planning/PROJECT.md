@@ -1,5 +1,20 @@
 # Bengaluru Walkability Public Audit
 
+## Current Milestone: v1.1.1 Citizen Redesign
+
+**Goal:** Rebuild the citizen-facing app faithfully to the Namma Daari handoff design, wired to the real backend, and make that design the citizen baseline for future UI work.
+
+**Target features:**
+- Map-first home, report detail and reporting flow (camera/gallery → category → confirmation → success), in English and Kannada
+- Public accountability on report detail, using only verified names and roles
+- Resident follow-ups (Still there / Partially fixed / Cleared, with photo): published instantly, rate-limited, EXIF-stripped, hideable by admins
+- Resolved = admin resolution or resident "Cleared" (page says which); a later "Still there" reopens
+- Design saved at `.claude/skills/sketch-findings-namma-daari/` so `/gsd-ui-phase` treats it as locked
+
+**Constraints:** Admin screens keep their current design apart from follow-up moderation. Staging only; no production deployment. Version v1.1.1 by choice (an older "v1.2 Org Scoping Security" plan exists on `origin/feat/v1.2-org-scoping-security`).
+
+---
+
 ## Current State
 
 v1.1 (Stabilise, Launch, and Triage) closed 2026-12-29. It runs on staging; production has not been updated.

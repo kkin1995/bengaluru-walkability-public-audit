@@ -1,21 +1,16 @@
 ---
 gsd_state_version: "1.0"
-milestone: v1.1
-milestone_name: Stabilise, Launch, and Triage
-status: completed
-stopped_at: Phase 07 UAT complete — all 4 re-verify2 tests pass, milestone v1.1 complete
-last_updated: "2026-12-29T03:49:58.490Z"
+milestone: v1.1.1
+milestone_name: Citizen Redesign
+status: planning
+last_updated: "2026-12-29T03:52:29.336Z"
 last_activity: 2026-12-29
-last_activity_desc: Milestone v1.1 completed and archived
-state_head: 6c7be4e6680d58b94532fbfe84fc44058d285867
 progress:
-  total_phases: 3
-  completed_phases: 21
-  total_plans: 22
-  completed_plans: 81
-  percent: 100
-current_phase: 07
-current_phase_name: admin-triage-ux-public-map
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -29,10 +24,11 @@ See: .planning/PROJECT.md (updated 2026-06-05 after v1.1 roadmap created)
 
 ## Current Position
 
-Phase: Milestone v1.1 complete
+Phase: Not started (defining requirements)
 Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-12-29 — Milestone v1.1 completed and archived
+Status: Defining requirements
+Last activity: 2026-12-29 — Milestone v1.1.1 started
+
 
 ## Performance Metrics
 
