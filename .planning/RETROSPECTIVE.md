@@ -61,6 +61,19 @@
 
 ---
 
+## Milestone: v1.1 — Stabilise, Launch, and Triage
+
+**Closed:** 2026-12-29 (staging only) | **Phases:** 3 | **Plans:** 22
+
+### What Was Built
+Field-test bug fixes, coming-soon page with a staging/main branching model, admin ward/corporation filters, public map filters and ward overlay, before/after resolution photos.
+
+### What Was Inefficient
+Phase 7 needed two re-verification rounds (13 plans); several bugs only showed on iOS Safari. The milestone stayed unclosed from June to December, and requirements added mid-phase were never registered.
+
+### Key Lessons
+Test on real iOS Safari early. Register new requirements when scope grows, and close milestones when the audit passes.
+
 ## Cross-Milestone Trends
 
 ### Process Evolution

@@ -1,7 +1,7 @@
 ---
 phase: 03-government-triage-workflow
 verified: 2026-06-01T03:20:00Z
-status: complete
+status: passed
 score: 5/5 success criteria verified
 overrides_applied: 0
 human_verification:

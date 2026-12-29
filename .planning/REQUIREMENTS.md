@@ -12,19 +12,19 @@
 
 Bug fixes confirmed in live field UAT on staging.nammadaari.com (2026-06-01, iPhone 16 Pro Max iOS 26.5).
 
-- [ ] **FIX-01**: Public report detail page renders the submitted photo correctly for unauthenticated users
-- [ ] **FIX-02**: "Report another" CTA on confirmation screen navigates to home page (`/`)
-- [ ] **FIX-03**: "Report here" FAB on public `/map` navigates to home page (`/`)
-- [ ] **FIX-04**: Embedded Leaflet map tiles load correctly in iOS Safari on citizen Step 2 confirm screen
-- [ ] **FIX-05**: Embedded Leaflet map tiles load correctly in iOS Safari on admin report detail view
-- [ ] **FIX-06**: Report photos render in correct upright orientation in admin portal (EXIF orientation baked into pixels before EXIF strip)
-- [ ] **FIX-07**: Public STATUS HISTORY shows exactly one "Open" entry per report submission (not two when admin acknowledges)
-- [ ] **FIX-08**: Admin dashboard "+N today" counter reflects total reports created today regardless of current status
-- [ ] **FIX-09**: Admin dashboard page scrolls freely on iOS Safari without rubber-banding back to top
-- [ ] **FIX-10**: GPS coordinates displayed to submitter in citizen report form are rounded to 3 decimal places (~111m precision)
-- [ ] **FIX-11**: Admin footer `BUILD_HASH` shows real git commit SHA (NEXT_PUBLIC_BUILD_HASH injected at build time)
-- [ ] **FIX-12**: Ward attribution label is consistently "Auto-detected" on both citizen Step 2 form and confirmation screen
-- [ ] **FIX-13**: Admin report detail `LOCATION_SRC` label uses `GPS_API`, `MANUAL_ADJUST`, or `EXIF_GPS` — never `MANUAL_PIN`
+- [x] **FIX-01**: Public report detail page renders the submitted photo correctly for unauthenticated users
+- [x] **FIX-02**: "Report another" CTA on confirmation screen navigates to home page (`/`)
+- [x] **FIX-03**: "Report here" FAB on public `/map` navigates to home page (`/`)
+- [x] **FIX-04**: Embedded Leaflet map tiles load correctly in iOS Safari on citizen Step 2 confirm screen
+- [x] **FIX-05**: Embedded Leaflet map tiles load correctly in iOS Safari on admin report detail view
+- [x] **FIX-06**: Report photos render in correct upright orientation in admin portal (EXIF orientation baked into pixels before EXIF strip)
+- [x] **FIX-07**: Public STATUS HISTORY shows exactly one "Open" entry per report submission (not two when admin acknowledges)
+- [x] **FIX-08**: Admin dashboard "+N today" counter reflects total reports created today regardless of current status
+- [x] **FIX-09**: Admin dashboard page scrolls freely on iOS Safari without rubber-banding back to top
+- [x] **FIX-10**: GPS coordinates displayed to submitter in citizen report form are rounded to 3 decimal places (~111m precision)
+- [x] **FIX-11**: Admin footer `BUILD_HASH` shows real git commit SHA (NEXT_PUBLIC_BUILD_HASH injected at build time)
+- [x] **FIX-12**: Ward attribution label is consistently "Auto-detected" on both citizen Step 2 form and confirmation screen
+- [x] **FIX-13**: Admin report detail `LOCATION_SRC` label uses `GPS_API`, `MANUAL_ADJUST`, or `EXIF_GPS` — never `MANUAL_PIN`
 
 ### LAUNCH — Production Domain + Git Branching Workflow
 
@@ -76,19 +76,19 @@ Bug fixes confirmed in live field UAT on staging.nammadaari.com (2026-06-01, iPh
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FIX-01 | Phase 5 | Pending |
-| FIX-02 | Phase 5 | Pending |
-| FIX-03 | Phase 5 | Pending |
-| FIX-04 | Phase 5 | Pending |
-| FIX-05 | Phase 5 | Pending |
-| FIX-06 | Phase 5 | Pending |
-| FIX-07 | Phase 5 | Pending |
-| FIX-08 | Phase 5 | Pending |
-| FIX-09 | Phase 5 | Pending |
-| FIX-10 | Phase 5 | Pending |
-| FIX-11 | Phase 5 | Pending |
-| FIX-12 | Phase 5 | Pending |
-| FIX-13 | Phase 5 | Pending |
+| FIX-01 | Phase 5 | Complete |
+| FIX-02 | Phase 5 | Complete |
+| FIX-03 | Phase 5 | Complete |
+| FIX-04 | Phase 5 | Complete |
+| FIX-05 | Phase 5 | Complete |
+| FIX-06 | Phase 5 | Complete |
+| FIX-07 | Phase 5 | Complete |
+| FIX-08 | Phase 5 | Complete |
+| FIX-09 | Phase 5 | Complete |
+| FIX-10 | Phase 5 | Complete |
+| FIX-11 | Phase 5 | Complete |
+| FIX-12 | Phase 5 | Complete |
+| FIX-13 | Phase 5 | Complete |
 | LAUNCH-01 | Phase 6 | Complete |
 | LAUNCH-02 | Phase 6 | Complete |
 | LAUNCH-03 | Phase 6 | Complete |

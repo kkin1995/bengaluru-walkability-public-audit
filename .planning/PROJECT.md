@@ -1,14 +1,8 @@
 # Bengaluru Walkability Public Audit
 
-## Current Milestone: v1.1 Stabilise, Launch, and Triage
+## Current State
 
-**Goal:** Fix all live UAT issues found in the v1.0 field test, ship nammadaari.com with a coming soon page, wire the main/staging/feature branching workflow for CI/CD, and improve admin triage UX + public map for daily use.
-
-**Target features:**
-- UAT stabilisation: 11 confirmed bugs fixed (1 critical, 1 high, 7 medium, 3 low)
-- Production launch: coming soon page on nammadaari.com + Git branching model wired for main/staging/feature branches
-- Admin triage UX: ward/corporation filter in queue, before/after resolution photo on public detail page
-- Public map: category + status filters, ward boundary polygon overlay
+v1.1 (Stabilise, Launch, and Triage) closed 2026-12-29. It runs on staging; production has not been updated.
 
 ---
 
@@ -23,6 +17,11 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 ## Requirements
 
 ### Validated
+
+**v1.1 — Stabilise, Launch, and Triage (on staging, 2026-12-29):**
+- ✓ 13 field-test bugs fixed (FIX-01..13) — v1.1
+- ✓ Coming-soon page and main/staging branching workflow (LAUNCH-01..05) — v1.1
+- ✓ Ward/corporation filter in admin queue; public map filters and ward overlay; before/after resolution photo (TRIAGE-01..05) — v1.1
 
 **Phase 1 — Ward Foundation (2026-03-12):**
 - ✓ Citizen can submit a photo report with GPS coordinates (EXIF auto-extracted or manual pin) — Phase 1
@@ -154,36 +153,7 @@ Citizens can report a broken footpath in 60 seconds and the government can act o
 
 ### Active
 
-#### v1.1 — UAT Stabilisation
-- [ ] Photos broken on public report detail page (PUBLIC_URL / image_url fallback) — UAT-01-06
-- [ ] "Report another" + map FAB route to deprecated /report instead of / — UAT-01-05
-- [ ] Leaflet map tiles blank in iOS Safari on citizen Step 2 + admin detail map — UAT-01-03/09
-- [ ] Report photo rotated 90° in admin — EXIF orientation stripped before baking rotation — UAT-01-07
-- [ ] Duplicate "Open" entries in public STATUS HISTORY when admin acknowledges — UAT-01-10
-- [ ] Admin "+N today" counter decrements on status changes — UAT-01-11
-- [ ] Admin dashboard rubber-bands back to top on scroll release (iOS Safari) — UAT-01-12
-- [ ] GPS coordinates shown at 4dp (~11m) in citizen submission form; should be 3dp — UAT-01-02
-- [ ] BUILD_HASH: 0000000 in admin footer — build-time env var not injected — UAT-01-01
-- [ ] Ward attribution label inconsistency: "Auto-detected" vs "Auto-routed" — UAT-01-04
-- [ ] LOCATION_SRC: MANUAL_PIN label misleading (GPS_API / MANUAL_ADJUST) — UAT-01-08
-
-#### v1.1 — Production Launch + Git Branching Workflow ✓ Complete — Phase 06
-- ✓ nammadaari.com coming soon page with @nammadaariblr Instagram CTA — Phase 06 (LAUNCH-01)
-- ✓ Git branching model: main → nammadaari.com, staging → staging.nammadaari.com; feature/fix branches merge to staging; staging merges to main at milestone completions — Phase 06 (LAUNCH-04/05)
-- ✓ CI/CD auto-deploy from both main and staging branches (5-job deploy.yml, live-verified) — Phase 06 (LAUNCH-02/03)
-- ✓ Domain-switch infrastructure: staging stack isolated on port 3011, concurrent with production — Phase 06 (LAUNCH-03)
-
-#### v1.1 — Admin Triage UX + Public Map ✓ Complete — Phase 07
-- ✓ Ward/corporation filter in admin reports queue (searchable corp + ward popovers, Enter key, 369 wards) — Phase 07 (TRIAGE-01)
-- ✓ Category + status filter chips on public /map with correct AND intersection logic — Phase 07 (TRIAGE-02, TRIAGE-03)
-- ✓ Ward boundary polygon overlay on public /map (hover tooltip, transparent fill hit area, no focus artifact, marker clicks not swallowed) — Phase 07 (TRIAGE-04)
-- ✓ Before/after resolution photo comparison on public report detail page — Phase 07 (TRIAGE-05)
-- ✓ Mobile Safari admin layout fixed (bottom nav clearance, compact row layout, analytics chart lines, choropleth) — Phase 07 (MOB-01–MOB-07)
-- ✓ bake_orientation unit test for EXIF orientation=6 — Phase 07 (TEST-01)
-
-#### Future — Notifications
-- [ ] Weekly email digest to GBA admins: new report count in their ward/corporation
-- [ ] Reporter email notification when report status changes
+(Defined by the next milestone)
 
 ### Out of Scope
 

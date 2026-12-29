@@ -1,18 +1,20 @@
 ---
-gsd_state_version: 1.0
+gsd_state_version: "1.0"
 milestone: v1.1
 milestone_name: Stabilise, Launch, and Triage
-current_phase: 07
-status: "Phase 07 shipped — PR #22 (updated)"
+status: completed
 stopped_at: Phase 07 UAT complete — all 4 re-verify2 tests pass, milestone v1.1 complete
-last_updated: "2026-06-24T13:40:13.699Z"
-last_activity: 2026-06-24
+last_updated: "2026-12-29T03:49:58.490Z"
+last_activity: 2026-12-29
+last_activity_desc: Milestone v1.1 completed and archived
+state_head: 6c7be4e6680d58b94532fbfe84fc44058d285867
 progress:
-  total_phases: 21
+  total_phases: 3
   completed_phases: 21
-  total_plans: 81
+  total_plans: 22
   completed_plans: 81
   percent: 100
+current_phase: 07
 current_phase_name: admin-triage-ux-public-map
 ---
 
@@ -23,15 +25,14 @@ current_phase_name: admin-triage-ux-public-map
 See: .planning/PROJECT.md (updated 2026-06-05 after v1.1 roadmap created)
 
 **Core value:** Citizens can report a broken footpath in 60 seconds and the government can act on it
-**Current focus:** Milestone v1.1 complete — ready for /gsd-complete-milestone
+**Current focus:** Planning next milestone
 
 ## Current Position
 
-Phase: 07
-Status: Phase 07 shipped — PR #22 (updated)
-Last activity: 2026-06-24
-
-Progress: [██████████] 100%
+Phase: Milestone v1.1 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-12-29 — Milestone v1.1 completed and archived
 
 ## Performance Metrics
 
@@ -115,3 +116,28 @@ Items carried forward from v1.0 close (2026-06-01):
 Last session: 2026-06-24T09:00:00Z
 Stopped at: Phase 07 complete, milestone v1.1 complete — ready for /gsd-complete-milestone v1.1
 Resume file: None
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone
+
+### Acknowledged at v1.1 close (2026-12-29)
+
+| Category | Item | Status | Deferred At | Milestone |
+|---|---|---|---|---|
+| uat_gaps | 02.5/02.5-HUMAN-UAT.md | passed | 2026-12-29 | v1.1 |
+| uat_gaps | 02.5/02.5-STAGING-UAT-2026-05-24.md | open | 2026-12-29 | v1.1 |
+| uat_gaps | 03/03-UAT-ISSUES.md | unknown | 2026-12-29 | v1.1 |
+| uat_gaps | 03.1/03.1-UAT-ISSUES.md | open | 2026-12-29 | v1.1 |
+| uat_gaps | 03.3/03.3-UAT-ISSUES.md | open | 2026-12-29 | v1.1 |
+| uat_gaps | 04.1/04.1-HUMAN-UAT.md | partial | 2026-12-29 | v1.1 |
+| uat_gaps | 05/05-HUMAN-UAT.md | partial | 2026-12-29 | v1.1 |
+| uat_gaps | 07/07-UAT-CHECKLIST.md | unknown | 2026-12-29 | v1.1 |
+| verification_gaps | 02.2/02.2-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 02.4/02.4-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 02.6/02.6-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 03.2/03.2-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 03.3/03.3-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 03.4/03.4-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 04.1/04.1-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| todos | auto-assign-org-from-ward.md | (presence-only) | 2026-12-29 | v1.1 |

@@ -4,6 +4,10 @@ phase: 05-uat-stabilisation
 source: [05-VERIFICATION.md]
 started: 2026-06-05T12:45:00Z
 updated: 2026-06-05T15:30:00Z
+audit_acknowledged:
+  milestone: v1.1
+  at: 2026-12-29
+  gap_snapshot: "partial::scenarios=0"
 ---
 
 ## Current Test
