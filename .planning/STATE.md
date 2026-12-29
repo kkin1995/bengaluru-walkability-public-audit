@@ -1,39 +1,36 @@
 ---
 gsd_state_version: "1.0"
-milestone: v1.1
-milestone_name: Stabilise, Launch, and Triage
-current_phase: 07
-status: "Phase 07 shipped — PR #22 (updated)"
-stopped_at: Phase 07 UAT complete — all 4 re-verify2 tests pass, milestone v1.1 complete
-last_updated: "2026-12-25T05:00:54.398Z"
-last_activity: 2026-12-25
-last_activity_desc: "Completed quick task 261225-duf: dependency security upgrade (PR #24)"
-state_head: d53cb2f5b89cedfc0ca0a4ca1e55f7302c4befd9
+milestone: v1.1.1
+milestone_name: Citizen Redesign
+status: planning
+last_updated: "2026-12-29T03:52:29.336Z"
+last_activity: 2026-12-29
 progress:
-  total_phases: 21
-  completed_phases: 21
-  total_plans: 81
-  completed_plans: 81
-  percent: 100
-current_phase_name: admin-triage-ux-public-map
+  total_phases: 4
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-05 after v1.1 roadmap created)
+See: .planning/PROJECT.md (milestone v1.1.1 Citizen Redesign)
 
 **Core value:** Citizens can report a broken footpath in 60 seconds and the government can act on it
-**Current focus:** Milestone v1.1 complete — ready for /gsd-complete-milestone
+**Current focus:** Phase 8 — Design Foundation and Reporting Flow
 
 ## Current Position
 
-Phase: 07
-Status: Phase 07 shipped — PR #22 (updated)
-Last activity: 2026-12-25 - Completed quick task 261225-duf: dependency security upgrade (PR #24)
+Phase: 8 (Design Foundation and Reporting Flow), first of 4 in v1.1.1 (Phases 8–11)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-29 — v1.1.1 roadmap created (25/25 requirements mapped)
 
-Progress: [██████████] 100%
+Progress: [░░░░░░░░░░] 0%
+
 
 ## Performance Metrics
 
@@ -68,6 +65,12 @@ Progress: [██████████] 100%
 
 ### Decisions
 
+v1.1.1 roadmap:
+
+- Order is reporting, then detail and follow-ups, then map home, then accountability: map markers, filters and totals depend on follow-up status
+- Staging only; admin screens unchanged apart from follow-up moderation
+- Citizen UI follows `.claude/skills/sketch-findings-namma-daari/` (locked)
+
 Key decisions from Phase 06 (see PROJECT.md Key Decisions for full log):
 
 - [Phase 06]: Staging nginx runs on host port 3011 (production owns 80) — both stacks can run concurrently on same LXC; volumes postgres_staging_data + uploads_staging isolated
@@ -100,7 +103,7 @@ None.
 
 ### Blockers/Concerns
 
-- [Phase 5]: 13 bugs confirmed on iPhone iOS 26.5 (staging.nammadaari.com); some (FIX-04, FIX-05 — Leaflet iOS Safari) may require CSP or tile-provider changes; verify environment parity before fixing
+- [Phase 11]: Research data is git-ignored; the officials import file needs a tracked location
 
 ### Quick Tasks Completed
 
@@ -120,6 +123,31 @@ Items carried forward from v1.0 close (2026-06-01):
 
 ## Session Continuity
 
-Last session: 2026-06-24T09:00:00Z
-Stopped at: Phase 07 complete, milestone v1.1 complete — ready for /gsd-complete-milestone v1.1
+Last session: 2026-12-29
+Stopped at: v1.1.1 roadmap created, awaiting approval
 Resume file: None
+
+## Operator Next Steps
+
+- Review .planning/ROADMAP.md, then /gsd-discuss-phase 8
+
+### Acknowledged at v1.1 close (2026-12-29)
+
+| Category | Item | Status | Deferred At | Milestone |
+|---|---|---|---|---|
+| uat_gaps | 02.5/02.5-HUMAN-UAT.md | passed | 2026-12-29 | v1.1 |
+| uat_gaps | 02.5/02.5-STAGING-UAT-2026-05-24.md | open | 2026-12-29 | v1.1 |
+| uat_gaps | 03/03-UAT-ISSUES.md | unknown | 2026-12-29 | v1.1 |
+| uat_gaps | 03.1/03.1-UAT-ISSUES.md | open | 2026-12-29 | v1.1 |
+| uat_gaps | 03.3/03.3-UAT-ISSUES.md | open | 2026-12-29 | v1.1 |
+| uat_gaps | 04.1/04.1-HUMAN-UAT.md | partial | 2026-12-29 | v1.1 |
+| uat_gaps | 05/05-HUMAN-UAT.md | partial | 2026-12-29 | v1.1 |
+| uat_gaps | 07/07-UAT-CHECKLIST.md | unknown | 2026-12-29 | v1.1 |
+| verification_gaps | 02.2/02.2-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 02.4/02.4-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 02.6/02.6-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 03.2/03.2-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 03.3/03.3-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 03.4/03.4-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| verification_gaps | 04.1/04.1-VERIFICATION.md | human_needed | 2026-12-29 | v1.1 |
+| todos | auto-assign-org-from-ward.md | (presence-only) | 2026-12-29 | v1.1 |

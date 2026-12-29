@@ -3,7 +3,14 @@
 ## Milestones
 
 - ✅ **v1.0 MVP** — Phases 1–4 + 10 insertions (shipped 2026-06-01) — [archive](milestones/v1.0-ROADMAP.md)
-- 🚧 **v1.1 Stabilise, Launch, and Triage** — Phases 5–7 (in progress)
+- ✅ **v1.1 Stabilise, Launch, and Triage** — Phases 5–7 (closed 2026-12-29, on staging; not merged to main) — [archive](milestones/v1.1-ROADMAP.md)
+- 🚧 **v1.1.1 Citizen Redesign** — Phases 8–11 (in progress)
+
+## Overview
+
+v1.1.1 rebuilds the citizen-facing app to the Namma Daari V13 baseline and wires it to the real backend. The order follows the data. Reporting comes first: it runs largely on today's API and carries the design foundation. Report detail and resident follow-ups come next, because follow-ups change what "Resolved" means. The map-first home follows, since its markers, filters and totals read that status. Public accountability is last, on the new report detail page.
+
+Constraints: staging only, no production deployment. Admin screens keep their design apart from follow-up moderation. Design truth is `.claude/skills/sketch-findings-namma-daari/`; accountability facts are in `.planning/research/ACCOUNTABILITY.md`.
 
 ---
 
@@ -35,166 +42,106 @@ Total: 18 substantive phases, 59/59 plans — **48/48 v1 requirements satisfied*
 
 </details>
 
----
+<details>
+<summary>✅ v1.1 Stabilise, Launch, and Triage (Phases 5–7) — on staging</summary>
 
-### ✅ v1.1 Stabilise, Launch, and Triage (Complete — 2026-06-23)
+- [x] Phase 5: UAT Stabilisation (4/4 plans) — completed 2026-06-05
+- [x] Phase 6: Production Launch + Git Branching Workflow (5/5 plans) — completed 2026-06-22
+- [x] Phase 7: Admin Triage UX + Public Map (13/13 plans) — completed 2026-06-24
 
-**Milestone Goal:** Fix all live UAT issues found in the v1.0 field test, ship nammadaari.com with a coming soon page, wire the main/staging/feature branching workflow for CI/CD, and improve admin triage UX + public map for daily use.
+</details>
 
-- [x] **Phase 5: UAT Stabilisation** — Fix 13 confirmed bugs from live iPhone field test on staging.nammadaari.com (completed 2026-06-05)
-- [x] **Phase 6: Production Launch + Git Branching Workflow** — Ship nammadaari.com coming soon page and wire CI/CD for main/staging branches (completed 2026-06-22)
-- [x] **Phase 7: Admin Triage UX + Public Map** — Add ward/corp filter to admin queue, filter chips and ward overlay to public map, before/after resolution photo on detail page (completed 2026-06-23)
+### 🚧 v1.1.1 Citizen Redesign
 
----
+- [ ] **Phase 8: Design Foundation and Reporting Flow** - Residents report a footpath problem in the new bilingual design
+- [ ] **Phase 9: Report Detail and Resident Follow-ups** - Anyone can open a report and add what they see now
+- [ ] **Phase 10: Map-First Home** - Residents land on their own ward and see what is unresolved
+- [ ] **Phase 11: Public Accountability** - Residents see who answers for the footpath, and how far each name can be trusted
 
 ## Phase Details
 
-### Phase 5: UAT Stabilisation
-
-**Goal**: All 13 confirmed UAT bugs from the v1.0 live iPhone field test are fixed so citizens can submit and view reports correctly and admins can triage without UI breakage
-**Depends on**: Phase 04.1 (last completed v1.0 phase)
-**Requirements**: FIX-01, FIX-02, FIX-03, FIX-04, FIX-05, FIX-06, FIX-07, FIX-08, FIX-09, FIX-10, FIX-11, FIX-12, FIX-13
+### Phase 8: Design Foundation and Reporting Flow
+**Goal**: A resident can report a footpath problem in the new bilingual Namma Daari design, on the real backend. The tokens and components built here carry every later citizen screen.
+**Depends on**: Nothing
+**Requirements**: DSGN-01, DSGN-02, RPT-01, RPT-02, RPT-03, RPT-04, ACC-05
 **Success Criteria** (what must be TRUE):
+  1. A resident can report from camera or gallery through category, confirmation and success, and going back keeps the photo and note
+  2. Confirmation shows the location source (photo GPS, else phone GPS), a map pin, ward and corporation; a weak, missing or outside-GBA location can be corrected, and nothing is published without a point inside GBA
+  3. Success appears only after the server confirms, with report ID, copy action and link; a failed submit keeps everything entered for retry
+  4. Rate limit, honeypot, photo and proximity dedup, and EXIF stripping still apply to submitted reports
+  5. Reporting screens use the baseline tokens, type and components with every label in English and Kannada, and admin screens look unchanged
+  6. The 21 wards with wrong or misspelled MLA/MP data show the correct representatives
 
-  1. A citizen visiting a public report detail page (unauthenticated) sees the submitted photo load correctly
-  2. After submitting a report, tapping "Report another" and the map FAB both navigate to the home page, not the deprecated /report route
-  3. The embedded Leaflet map renders with visible tiles in iOS Safari on both the citizen confirm screen and the admin report detail view
-  4. Report photos appear upright (no 90-degree rotation) in the admin portal; public STATUS HISTORY shows exactly one "Open" entry per report
-  5. The admin footer BUILD_HASH shows a real git SHA; the admin dashboard scrolls freely on iOS Safari; GPS coordinates in the citizen form display at 3dp; ward label and LOCATION_SRC labels use the correct canonical strings
+**Planning notes**:
+- Kannada ward names are in `data/gba_wards_2025.geojson` (`ward_name_kn`) but not in the database; they need a migration.
+- Decided: a duplicate photo reads "already reported" with a link to the original (today `backend/src/handlers/reports.rs` returns a nil ID).
+- Fix MLA/MP data with a new migration, not by editing 009.
 
-**Plans**: 4 plansPlans:
-**Wave 1**
-
-- [x] 05-01-PLAN.md — Backend fixes: EXIF orientation bake, public status-history filter, today_count stat, location_source migration
-- [x] 05-02-PLAN.md — Citizen/public frontend: photo URL, route redirects, map invalidateSize, 3dp coords, ward label, location_source emission
-- [x] 05-04-PLAN.md — Infra/CI: nginx public-route CSP for OSM tiles, BUILD_HASH build-time injection (checkpoint)
-
-**Wave 2** *(blocked on Wave 1 completion)*
-
-- [x] 05-03-PLAN.md — Admin frontend: read-only map, today_count render, iOS scroll fix, BUILD_HASH wiring, LOCATION_SRC labels
-
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 6: Production Launch + Git Branching Workflow
-
-**Goal**: nammadaari.com serves a coming soon page auto-deployed from main, staging.nammadaari.com auto-deploys from the staging branch, and the feature/fix branch workflow is documented and enforced
-**Depends on**: Phase 5
-**Requirements**: LAUNCH-01, LAUNCH-02, LAUNCH-03, LAUNCH-04, LAUNCH-05
+### Phase 9: Report Detail and Resident Follow-ups
+**Goal**: Anyone can open a report, see what has happened to it, and add what they see on the ground now.
+**Depends on**: Phase 8
+**Requirements**: DTL-01, DTL-02, FLW-01, FLW-02, FLW-03, FLW-04, FLW-05
 **Success Criteria** (what must be TRUE):
+  1. A resident can open a report by direct link, see its evidence and history, share it and copy its ID
+  2. A resident can post Still there, Partially fixed or Cleared with a photo and optional note, and it appears on the report immediately
+  3. The newest action decides status: admin resolved or closed, or a Cleared follow-up, reads Resolved and says which; a later Still there or Partially fixed reopens it; stats and export agree
+  4. Follow-ups are rate-limited, honeypot-protected, refused when the photo is a repeat, and served without EXIF
+  5. An admin can hide or restore a follow-up, and the public status recalculates
 
-  1. Visiting nammadaari.com shows a coming soon page with the @nammadaariblr Instagram CTA, matching the citizen portal design language
-  2. Pushing a commit to main triggers a GitHub Actions CI run that deploys the updated app to nammadaari.com via the existing Cloudflare Tunnel
-  3. Pushing a commit to the staging branch triggers a CI run that deploys to staging.nammadaari.com
-  4. DEPLOYMENT.md documents the branching model (feature/fix → staging → main at milestone) so any contributor can follow it without asking
+**Planning notes**:
+- Follow-ups do not exist yet: storage, public endpoints and admin moderation are all new.
+- Status rule is decided (criterion 3).
 
-**Plans**: 5/5 plans complete
-
-Plans:
-**Wave 1**
-
-- [x] 06-01-PLAN.md — Create staging branch, GitHub Environments, runner label, branch protection (LAUNCH-02, LAUNCH-03)
-
-**Wave 2** *(parallel — depends on Wave 1)*
-
-- [x] 06-02-PLAN.md — Restructure deploy.yml for dual-branch, rename docker-compose.server.yml, delete railway.toml (LAUNCH-02, LAUNCH-03)
-- [x] 06-03-PLAN.md — Create staging Docker Compose stack and nginx config (port 3011, isolated volumes) (LAUNCH-03)
-- [x] 06-05-PLAN.md — Coming soon page on main branch per UI-SPEC.md (LAUNCH-01) [targets main branch]
-
-**Wave 3** *(depends on Wave 2)*
-
-- [x] 06-04-PLAN.md — Update DEPLOYMENT.md, add GSD branching config to config.json (LAUNCH-04, LAUNCH-05)
-
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 7: Admin Triage UX + Public Map
-
-**Goal**: Admins can filter the reports queue by ward or corporation; the public map gains category/status filter chips, a ward boundary overlay, and before/after resolution photos; all admin portal mobile Safari layout bugs are fixed; and the bake_orientation unit test covers the orientation=6 path
-**Depends on**: Phase 6
-**Requirements**: TRIAGE-01, TRIAGE-02, TRIAGE-03, TRIAGE-04, TRIAGE-05, MOB-01, MOB-02, MOB-03, MOB-04, MOB-05, MOB-06, MOB-07, TEST-01
+### Phase 10: Map-First Home
+**Goal**: A resident lands on a map of their own ward and can see what is unresolved and what has been resolved.
+**Depends on**: Phase 9
+**Requirements**: HOME-01, HOME-02, HOME-03, HOME-04, HOME-05, HOME-06
 **Success Criteria** (what must be TRUE):
+  1. The map opens fitted to the resident's ward; with location denied, unavailable or outside GBA it shows a city overview with search and retry
+  2. The selected geography shows total and resolved counts covering all its reports, and a resident can change it by searching a ward or place in English or Kannada, or by picking corporation and ward
+  3. A resident can switch All / Unresolved (default) / Resolved and filter by category and age; pins change to match while the totals stay the same
+  4. A resident can toggle ward outlines and names, read a map key that tells states apart by shape and label, and preview a report from its marker
+  5. Returning from a report restores ward, filters and viewport, and existing public links still work
 
-  1. An admin can select a ward or corporation from a filter control in the reports queue and see only reports belonging to that geographic scope
-  2. A citizen visiting /map can tap a category chip to show only reports of that category, and a status chip to show only open, in-progress, or resolved reports
-  3. A citizen can toggle a ward boundary overlay on the public /map to see ward polygons drawn over the base map
-  4. A citizen viewing a resolved report's detail page sees both the original submission photo and the admin-uploaded resolution photo side by side
-  5. On mobile Safari, the Ops page and Queue page scroll to their full content without being clipped behind the bottom nav bar (MOB-01, MOB-02)
-  6. The Analytics "Reports per week (12 weeks)" chart renders data lines correctly; chart legend shows human-readable category labels, not raw DB enum strings; the ward choropleth map is fully visible without horizontal scrolling; and the ward boundary GeoJSON loads without error (MOB-03, MOB-04, MOB-05, MOB-06)
-  7. On mobile Safari, the /admin/map Leaflet attribution bar and legend panel are positioned above the bottom nav bar height + safe-area-inset-bottom so nav tabs remain accessible (MOB-07)
-  8. A backend unit test feeds a synthetic JPEG with EXIF orientation=6 through `bake_orientation` and asserts output dimensions are 3024×4032 (TEST-01)
+**Planning notes**:
+- Public APIs have no geography aggregates today, and the report list is paginated, so totals must be counted server side.
+- Markers, filters and totals use the same public status rule as report detail.
 
-**Plans**: 13/13 plans complete
-
-Plans:
-
-- [x] 07-09-PLAN.md
-- [x] 07-10-PLAN.md
-
-**Gap closure** *(re-verification failures from 07-REVERIFY-UAT.md — independent, run after 01-10)*
-
-- [x] 07-11-PLAN.md — TRIAGE-03 status filter intersection: shared status bucketing so In-progress chip never shows Open-bucket reports (TRIAGE-03)
-- [x] 07-12-PLAN.md — TRIAGE-04b ward polygon click black focus rectangle removed via SVG outline:none + blur-on-click (TRIAGE-04)
-- [x] 07-13-PLAN.md — MOB-03 analytics chart lines: measured explicit-width LineChart replaces ResponsiveContainer so lines paint on mobile load (MOB-03)
-
-**Wave 1** *(independent — backend + test + frontend-only)*
-
-- [x] 07-01-PLAN.md — Backend admin ward/corp filter endpoints + SQL filter clauses (TRIAGE-01)
-- [x] 07-03-PLAN.md — TEST-01 bake_orientation orientation=6 iPhone-dimensions unit test (TEST-01)
-- [x] 07-06-PLAN.md — Public report detail before/after resolution photo layout (TRIAGE-05)
-
-**Wave 2** *(depends on Wave 1)*
-
-- [x] 07-02-PLAN.md — Public ward boundary endpoint + route conflict fix + nginx cache (TRIAGE-04)
-
-**Wave 3** *(depends on Wave 2)*
-
-- [x] 07-04-PLAN.md — Admin reports queue corp/ward searchable filter selects (TRIAGE-01)
-- [x] 07-05-PLAN.md — Public map status filter chips + ward boundary overlay (TRIAGE-03, TRIAGE-04)
-
-**Wave 4** *(depends on Wave 3)*
-
-- [x] 07-07-PLAN.md — Mobile Safari admin layout fixes MOB-01 through MOB-07 (MOB-01–07)
-
-**Wave 5** *(verification — depends on all)*
-
-- [x] 07-08-PLAN.md — TRIAGE-02 verification (already implemented) + cross-requirement UAT checklist (TRIAGE-02)
-
+**Plans**: TBD
 **UI hint**: yes
 
----
+### Phase 11: Public Accountability
+**Goal**: A resident can see which offices and representatives answer for the footpath at a report, and how far each name can be trusted.
+**Depends on**: Phase 9, Phase 10
+**Requirements**: ACC-01, ACC-02, ACC-03, ACC-04, ACC-06, DSGN-03
+**Success Criteria** (what must be TRUE):
+  1. Report detail shows the footpath chain for the report's location, grouped Engineering, Administration and Elected, with Ward Engineer most prominent
+  2. Every name shows its source and date; missing names (including AEE and EE) read "name not yet verified", vacant posts say so, and ward-level AE and revenue officer names read "Listed for this area, not yet verified" with a way to flag a wrong one
+  3. Re-importing a reviewed officials file changes the names on the page with no code change, and each entry keeps its source, status and effective date
+  4. The city officials dataset is credited (CC BY 4.0), and no officials' phone numbers or personal emails appear on any public page or API
+  5. All citizen screens pass the baseline QA checks for narrow and wide phones, text zoom, keyboard, screen reader labels and bottom safe area
+
+**Planning notes**:
+- Ward-level names in the source are keyed "number: name", and ward numbers repeat across corporations. The join must resolve to (corporation, ward_number) and report every unmatched or ambiguous row.
+- Research data files are git-ignored. The reviewed, contact-free import file must be committed somewhere tracked.
+- Decided: cite the city officials dataset with its retrieval date; Ward Engineer is the road maintenance AE, else road infrastructure AE, and electrical AE for lighting; flags go to an admin-viewable list.
+
+**Plans**: TBD
+**UI hint**: yes
 
 ## Progress
 
+**Execution Order:** 8 → 9 → 10 → 11
+
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 1. Ward Foundation | v1.0 | 6/6 | ✅ Complete | 2026-03-12 |
-| 2. Anti-Abuse and Data Quality | v1.0 | 3/3 | ✅ Complete | 2026-03-13 |
-| 02.1 OWASP Hardening | v1.0 | 2/2 | ✅ Complete | 2026-04-20 |
-| 02.2 Staging Deployment | v1.0 | 3/3 | ✅ Complete | 2026-04-22 |
-| 02.3 UAT Bug Fixes | v1.0 | 3/3 | ✅ Complete | 2026-04-24 |
-| 02.3.1 Walkable BLR UI Redesign | v1.0 | 4/4 | ✅ Complete | 2026-04-25 |
-| 02.3.2 Frontend Gap-fill | v1.0 | 3/3 | ✅ Complete | 2026-04-25 |
-| 02.4 Self-Hosted Infrastructure | v1.0 | 4/4 | ✅ Complete | 2026-05-20 |
-| 02.4.1 Security Hardening | v1.0 | 3/3 | ✅ Complete | 2026-05-20 |
-| 02.5 Admin Portal UI Redesign | v1.0 | 4/4 | ✅ Complete | 2026-05-22 |
-| 02.6 Build Metadata & Version Stamping | v1.0 | 3/3 | ✅ Complete | 2026-05-25 |
-| 3. Government Triage Workflow | v1.0 | 5/5 | ✅ Complete | 2026-05-31 |
-| 3.1 Admin Report Detail Split Layout | v1.0 | 1/1 | ✅ Complete | 2026-05-26 |
-| 3.2 Chart Period Filter + Attribution | v1.0 | 2/2 | ✅ Complete | 2026-05-30 |
-| 3.3 Intake Chart + Attribution Fallback | v1.0 | 2/2 | ✅ Complete | 2026-05-30 |
-| 3.4 Org Auto-assign + Compact Nav | v1.0 | 2/2 | ✅ Complete | 2026-06-01 |
-| 4. Export and Public Analytics | v1.0 | 5/5 | ✅ Complete | 2026-05-31 |
-| 04.1 Ward-Org Link Gap Closure | v1.0 | 4/4 | ✅ Complete | 2026-06-01 |
-| 5. UAT Stabilisation | v1.1 | 4/4 | Complete   | 2026-06-05 |
-| 6. Production Launch + Git Branching | v1.1 | 5/5 | Complete    | 2026-06-22 |
-| 7. Admin Triage UX + Public Map | v1.1 | 13/13 | Complete    | 2026-06-24 |
-
----
-
-*v1.0 shipped: 2026-06-01 — archive: .planning/milestones/v1.0-ROADMAP.md*  
-*v1.1 roadmap created: 2026-06-05*
-
----
-
-## Backlog (v1.1)
-
-*(empty — all items promoted to Phase 7)*
+| 8. Design Foundation and Reporting Flow | v1.1.1 | 0/TBD | Not started | - |
+| 9. Report Detail and Resident Follow-ups | v1.1.1 | 0/TBD | Not started | - |
+| 10. Map-First Home | v1.1.1 | 0/TBD | Not started | - |
+| 11. Public Accountability | v1.1.1 | 0/TBD | Not started | - |
